@@ -112,6 +112,25 @@ img{display:block}
 .item button.excluir{background:#fff1f0;color:var(--vermelho);font-weight:900;padding:10px 12px;border-radius:12px}
 .vazio{text-align:center;color:var(--muted);font-weight:800;padding:34px 16px;background:#fff;border:2px dashed var(--borda);border-radius:16px}
 
+
+/* ---------- grade de conteúdos (cards com capa) ---------- */
+.busca{width:100%;padding:14px 16px;border:2px solid var(--borda);border-radius:14px;font-size:16px;
+  font-weight:700;background:#fff;color:var(--texto);outline:none;margin-bottom:16px}
+.busca:focus{border-color:var(--azul)}
+.grade-conteudos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(min-width:620px){.grade-conteudos{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:920px){.grade-conteudos{grid-template-columns:repeat(4,1fr)}}
+.card-conteudo{background:var(--card);border:2px solid var(--borda);border-radius:16px;overflow:hidden;
+  box-shadow:0 3px 10px rgba(34,48,74,.06);text-decoration:none;color:var(--texto);display:block}
+.card-conteudo .capa-c{position:relative;aspect-ratio:400/565;background:#f6ecd9}
+.card-conteudo .capa-c img{width:100%;height:100%;object-fit:cover}
+.card-conteudo .selo-pdf{position:absolute;left:8px;bottom:8px;background:rgba(34,48,74,.85);color:#fff;
+  font-size:11px;font-weight:900;padding:4px 9px;border-radius:999px}
+.card-conteudo .check{position:absolute;top:8px;right:8px;background:var(--verde);color:#fff;width:24px;height:24px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
+.card-conteudo .titulo-c{padding:10px 12px 12px;font-weight:800;font-size:14px;line-height:1.3}
+.card-conteudo .titulo-c small{display:block;color:var(--muted);font-weight:700;margin-top:3px}
+
 /* ---------- modal ---------- */
 .fundo-modal{position:fixed;inset:0;background:rgba(24,34,54,.62);z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:0}
 @media(min-width:620px){.fundo-modal{align-items:center;padding:20px}}
@@ -208,6 +227,7 @@ img{display:block}
     <button class="voltar" id="btn-voltar">← Voltar pras áreas</button>
     <h2 class="secao-titulo" id="titulo-area"></h2>
     <p class="ola-sub" id="desc-area"></p>
+    <input class="busca" id="busca-area" type="search" placeholder="🔍 Buscar neste conteúdo...">
     <div id="lista-conteudos"></div>
   </div>
 
@@ -297,8 +317,11 @@ img{display:block}
 <script>
 /* ================= DADOS ================= */
 const AREAS = [
-  { id:'projetos', nome:'50 Projetos em PDF', emoji:'📄', capa:'assets/capa-projetos.jpg',
-    desc:'Os 50 brinquedos pra montar com o que você já tem em casa, passo a passo ilustrado.',
+  { id:'comece', nome:'Comece aqui', emoji:'👋', capa:'assets/covers/000-leia-primeiro.jpg',
+    desc:'Leia primeiro e o Guia Volume 1 pra começar do jeito certo.',
+    acesso:'basico', tag:'LIBERADO', tagClasse:'tag-liberado' },
+  { id:'projetos', nome:'Brinquedos Ilustrados', emoji:'🧩', capa:'assets/covers/075-balanca-de-cabide-e-copinhos.jpg',
+    desc:'Todo mês entram brinquedos novos aqui — passo a passo ilustrado, com idade, tempo e parte do adulto.',
     acesso:'basico', tag:'LIBERADO', tagClasse:'tag-liberado' },
   { id:'videoaulas', nome:'20 Videoaulas', emoji:'🎬', capa:'assets/capa-videoaulas.jpg',
     desc:'Monte junto com a gente, em vídeo, os brinquedos mais pedidos pelas crianças.',
@@ -328,21 +351,411 @@ const OFERTAS = {
     de:37, por:19.90 },
 };
 
-const EXEMPLOS = [
-  {area:'projetos',tipo:'pdf',titulo:'Elevador de papelão e seringa',idade:'6 a 10 anos',tempo:'40 min',link:'#'},
-  {area:'projetos',tipo:'pdf',titulo:'Pinball com pontuação',idade:'7 a 12 anos',tempo:'1 hora',link:'#'},
-  {area:'projetos',tipo:'pdf',titulo:'Lanterna mágica',idade:'4 a 8 anos',tempo:'20 min',link:'#'},
-  {area:'projetos',tipo:'pdf',titulo:'Corrida de foguetes',idade:'5 a 10 anos',tempo:'35 min',link:'#'},
-  {area:'projetos',tipo:'pdf',titulo:'Vulcão que entra em erupção',idade:'6 a 12 anos',tempo:'30 min',link:'#'},
-  {area:'projetos',tipo:'pdf',titulo:'Sapinho pula-pula',idade:'3 a 6 anos',tempo:'15 min',link:'#'},
-  {area:'videoaulas',tipo:'video',titulo:'Aula 1 — Elevador passo a passo',idade:'6 a 10 anos',tempo:'12 min',link:'#'},
-  {area:'videoaulas',tipo:'video',titulo:'Aula 2 — Pinball sem erro',idade:'7 a 12 anos',tempo:'15 min',link:'#'},
-  {area:'bonus',tipo:'pdf',titulo:'30 brinquedos pra imprimir e recortar',idade:'4 a 10 anos',tempo:'—',link:'#'},
-  {area:'bonus',tipo:'pdf',titulo:'20 jogos imprimíveis',idade:'5 a 12 anos',tempo:'—',link:'#'},
+/* Catálogo real: 49 PDFs Pequenos Inventores (Drive 'MEUS PDFS AQUI').
+   Links abrem no Google Drive — a pasta precisa estar compartilhada como
+   'qualquer pessoa com o link' ou o cliente cai na tela de pedir acesso.
+   Em produção os PDFs vão pro bucket privado do Supabase (link assinado). */
+const CATALOGO_PDFS = [
+ {
+  "area": "comece",
+  "tipo": "pdf",
+  "titulo": "Leia primeiro: todo mês tem brinquedo novo aqui",
+  "capa": "assets/covers/000-leia-primeiro.jpg",
+  "link": "https://drive.google.com/file/d/1I6X33YsHb-ZH0uyeXfSznbfDRK_cKEwV/view",
+  "numero": 0
+ },
+ {
+  "area": "comece",
+  "tipo": "pdf",
+  "titulo": "Guia de Brinquedos Caseiros — Volume 1",
+  "capa": "assets/covers/guia-volume-1.jpg",
+  "link": "https://drive.google.com/file/d/1Rlxyxp2uQuTkTCrjZFY1sx9rtj68sSs5/view",
+  "numero": null
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Balança de Cabide e Copinhos",
+  "capa": "assets/covers/075-balanca-de-cabide-e-copinhos.jpg",
+  "link": "https://drive.google.com/file/d/1CZ7-M8HdBmTuXSUsjDet2K6D3xkyn6OZ/view",
+  "numero": 75
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Cidade de Caixinhas",
+  "capa": "assets/covers/074-cidade-de-caixinhas.jpg",
+  "link": "https://drive.google.com/file/d/14QkULVz6KsEo7C8NrUF1qz19PE9HCZIi/view",
+  "numero": 74
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Argola Voadora de Canudo",
+  "capa": "assets/covers/073-argola-voadora-de-canudo.jpg",
+  "link": "https://drive.google.com/file/d/1N2sqonFwCjkXXjgbcPxW7fwmPI3NYGjL/view",
+  "numero": 73
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Caixa Misteriosa do Tato",
+  "capa": "assets/covers/072-caixa-misteriosa-do-tato.jpg",
+  "link": "https://drive.google.com/file/d/1PezkVWptHglqmiJUIWrUMQAzitX_RAAx/view",
+  "numero": 72
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Corrida de Tampinhas na Pista de Fita Crepe",
+  "capa": "assets/covers/071-corrida-de-tampinhas-na-pista-de-fita-crepe.jpg",
+  "link": "https://drive.google.com/file/d/1L7JFXCvmsGD3vXYfRvwhahH_zfUsdbU-/view",
+  "numero": 71
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Soldadinho Quebra-Nozes de Rolinho",
+  "capa": "assets/covers/070-soldadinho-quebra-nozes-de-rolinho.jpg",
+  "link": "https://drive.google.com/file/d/111gqtSQdwvMV3YleTr7ihcbNIVMnbRo7/view",
+  "numero": 70
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "3 Brinquedos com Bexiga",
+  "capa": "assets/covers/069-3-brinquedos-com-bexiga.jpg",
+  "link": "https://drive.google.com/file/d/1VfKXQb4xEJ0LR8CIQ-cdG5c3aAsV_Ibc/view",
+  "numero": 69
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Elefante Come-Bolinhas de Garrafa PET",
+  "capa": "assets/covers/068-elefante-come-bolinhas-de-garrafa-pet.jpg",
+  "link": "https://drive.google.com/file/d/1Fa9RE0fFAgq1ssdM5nDBiTtXEgKdWJ80/view",
+  "numero": 68
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Paraquedas de Guardanapo",
+  "capa": "assets/covers/067-paraquedas-de-guardanapo.jpg",
+  "link": "https://drive.google.com/file/d/1Tcx1VRGn3Kq8hpPrCo9klAgy2hpOtKnD/view",
+  "numero": 67
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Avião de Rolinho e Palito de Sorvete",
+  "capa": "assets/covers/066-aviao-de-rolinho-e-palito-de-sorvete.jpg",
+  "link": "https://drive.google.com/file/d/1s9ywEZ0OpDc2PPgSA02jnHpBJjzzkG0O/view",
+  "numero": 66
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Sapo Pula-Pula de Papel",
+  "capa": "assets/covers/065-sapo-pula-pula-de-papel.jpg",
+  "link": "https://drive.google.com/file/d/1yI1yoYHiW9inxk-2UVwTv_OLXVmSCMOL/view",
+  "numero": 65
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Boneco de Neve de Copos Plásticos",
+  "capa": "assets/covers/064-boneco-de-neve-de-copos-plasticos.jpg",
+  "link": "https://drive.google.com/file/d/1PO1yy6_YD803TW3JUN-AGJlrz8wpKax-/view",
+  "numero": 64
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Pião de CD e Tampinha",
+  "capa": "assets/covers/063-piao-de-cd-e-tampinha.jpg",
+  "link": "https://drive.google.com/file/d/1MmIxE2QBoPDfhLsfrjP_Iy6TLkpY_N-g/view",
+  "numero": 63
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Xilofone de Garrafas com Água",
+  "capa": "assets/covers/062-xilofone-de-garrafas-com-agua.jpg",
+  "link": "https://drive.google.com/file/d/1W49s_t4DUp3tnvU7Dcala-iw7fDkZAeg/view",
+  "numero": 62
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Fantoche de Saco de Papel",
+  "capa": "assets/covers/061-fantoche-de-saco-de-papel.jpg",
+  "link": "https://drive.google.com/file/d/1VyB-PmmJHoo6xoXhcOzECQROwRdW2JLO/view",
+  "numero": 61
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Quebra-Cabeça de Caixa de Cereal",
+  "capa": "assets/covers/060-quebra-cabeca-de-caixa-de-cereal.jpg",
+  "link": "https://drive.google.com/file/d/1mInzjcHy05lBVCdj59eATDdFOqaqgDcv/view",
+  "numero": 60
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Carrinho a Balão de Garrafa PET",
+  "capa": "assets/covers/059-carrinho-a-balao-de-garrafa-pet.jpg",
+  "link": "https://drive.google.com/file/d/1hDefmolaw6gCUqrH_4DyFwQm3CTPu129/view",
+  "numero": 59
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Foguete de Rolinho com Lançador de Canudo",
+  "capa": "assets/covers/058-foguete-de-rolinho-com-lancador-de-canudo.jpg",
+  "link": "https://drive.google.com/file/d/17leRxt-aHq2EQGpqc6BLSvtiHz9458G_/view",
+  "numero": 58
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Binóculo de Rolinho de Papel",
+  "capa": "assets/covers/057-binoculo-de-rolinho-de-papel.jpg",
+  "link": "https://drive.google.com/file/d/184s96akJt3HbIMifef1SRZ9Bkm0HWdAq/view",
+  "numero": 57
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Catapulta de Palitos de Sorvete",
+  "capa": "assets/covers/056-catapulta-de-palitos-de-sorvete.jpg",
+  "link": "https://drive.google.com/file/d/1kJVcwxzwGATtpEwcVQvbyNgBet_x9m46/view",
+  "numero": 56
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "4 Brinquedos com Tampinhas",
+  "capa": "assets/covers/055-4-brinquedos-com-tampinhas.jpg",
+  "link": "https://drive.google.com/file/d/1bvkBtY2L0dhqQBnBX9v4OWUz1L7eZgMp/view",
+  "numero": 55
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Microfone de Rolinho",
+  "capa": "assets/covers/054-microfone-de-rolinho.jpg",
+  "link": "https://drive.google.com/file/d/1i9jvhTZznIl2KVlJTVufTcw5iD0mNhaS/view",
+  "numero": 54
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Jogo de Damas na Caixa de Pizza",
+  "capa": "assets/covers/053-jogo-de-damas-na-caixa-de-pizza.jpg",
+  "link": "https://drive.google.com/file/d/1g-HI2Y2R6Uf-8g9RGkODqXDFtWD0pItx/view",
+  "numero": 53
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Vai e Vem de Garrafa PET",
+  "capa": "assets/covers/052-vai-e-vem-de-garrafa-pet.jpg",
+  "link": "https://drive.google.com/file/d/1wh-jDUP2zo69svjI3vq7vzLFY-Ay3OEj/view",
+  "numero": 52
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Caixa de Encaixar Formas",
+  "capa": "assets/covers/051-caixa-de-encaixar-formas.jpg",
+  "link": "https://drive.google.com/file/d/1NBTm1ke8vtKtQRHRzak2zeTWkzZt_aFk/view",
+  "numero": 51
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Pé de Lata",
+  "capa": "assets/covers/050-pe-de-lata.jpg",
+  "link": "https://drive.google.com/file/d/1E5lLIHr56zWQNTyM1zuBu2E7KEJopbW2/view",
+  "numero": 50
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Minigolfe de Copos no Chão",
+  "capa": "assets/covers/049-minigolfe-de-copos-no-chao.jpg",
+  "link": "https://drive.google.com/file/d/1oHRXRHdijEi91X_F11G0m3MiqZtBKSY5/view",
+  "numero": 49
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Tapete de Ruas de Papelão",
+  "capa": "assets/covers/048-tapete-de-ruas-de-papelao.jpg",
+  "link": "https://drive.google.com/file/d/1pXW7P4Z8AyfQrX1C_gS5UlQNoKZDrUGb/view",
+  "numero": 48
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Cesta de Basquete de Caixa de Cereal",
+  "capa": "assets/covers/047-cesta-de-basquete-de-caixa-de-cereal.jpg",
+  "link": "https://drive.google.com/file/d/1qd248ZcQDbjxgsYwICfgL6whCIt67u7F/view",
+  "numero": 47
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Maracá de Garrafinha",
+  "capa": "assets/covers/046-maraca-de-garrafinha.jpg",
+  "link": "https://drive.google.com/file/d/1BS-1M67-LyZHBhBbSVxLnLodarN6oow3/view",
+  "numero": 46
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Pista de Bolinha na Parede",
+  "capa": "assets/covers/045-pista-de-bolinha-na-parede.jpg",
+  "link": "https://drive.google.com/file/d/1x7Dl6VhaSJZohBJHuVLyU9z1SmNOTRLh/view",
+  "numero": 45
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "3 Brinquedos com Caixa de Ovos",
+  "capa": "assets/covers/044-3-brinquedos-com-caixa-de-ovos.jpg",
+  "link": "https://drive.google.com/file/d/1hae3vjnkMryCamzSnWoG2QYe_9AQybiu/view",
+  "numero": 44
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Robô de Caixas de Papelão",
+  "capa": "assets/covers/043-robo-de-caixas-de-papelao.jpg",
+  "link": "https://drive.google.com/file/d/1cfBVEJOx7ha8I4ai5K0I0t_INfZV4Bzi/view",
+  "numero": 43
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Jogo de Argolas com Garrafa PET",
+  "capa": "assets/covers/042-jogo-de-argolas-com-garrafa-pet.jpg",
+  "link": "https://drive.google.com/file/d/1LIZ0cXwyFIdGM9xG8SAeqo-U8r1DptQi/view",
+  "numero": 42
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Garagem de Papelão com Rampa",
+  "capa": "assets/covers/041-garagem-de-papelao-com-rampa.jpg",
+  "link": "https://drive.google.com/file/d/1MOASbN0Cy5qSrsAKQjxcJOvdkkasZcf_/view",
+  "numero": 41
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Aquário de Caixa de Sapato",
+  "capa": "assets/covers/040-aquario-de-caixa-de-sapato.jpg",
+  "link": "https://drive.google.com/file/d/1kvvSJ7oL96gfDaaf6Cw_kNinxoKG4Bcr/view",
+  "numero": 40
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Árvore de Natal de Encaixar",
+  "capa": "assets/covers/039-arvore-de-natal-de-encaixar.jpg",
+  "link": "https://drive.google.com/file/d/1EH90cvXrAEql8JUKg_0ZSnucSbvQ5mI3/view",
+  "numero": 39
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Jogo do Alvo de Papelão",
+  "capa": "assets/covers/038-jogo-do-alvo-de-papelao.jpg",
+  "link": "https://drive.google.com/file/d/1w2cZP7gzXC04aPr2_2u_GST6c4SH1Vu6/view",
+  "numero": 38
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "3 Brinquedos com Prendedor de Roupa",
+  "capa": "assets/covers/037-3-brinquedos-com-prendedor-de-roupa.jpg",
+  "link": "https://drive.google.com/file/d/1p_LRFH_J9woadRQerzuk36c1jEk_JO5n/view",
+  "numero": 37
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Tambor de Lata de Leite em Pó",
+  "capa": "assets/covers/036-tambor-de-lata-de-leite-em-po.jpg",
+  "link": "https://drive.google.com/file/d/1wkz6D_Xg_jCNcg57BVh7tIfbCkNlf_MO/view",
+  "numero": 36
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Desafio da Torre de Copos",
+  "capa": "assets/covers/034-desafio-da-torre-de-copos.jpg",
+  "link": "https://drive.google.com/file/d/1MRrSEvMxjoJwDzRvB17RUaQlbo78KwWR/view",
+  "numero": 34
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Trenó do Papai Noel de Caixa de Leite",
+  "capa": "assets/covers/033-treno-do-papai-noel-de-caixa-de-leite.jpg",
+  "link": "https://drive.google.com/file/d/1nmvszKD5s1rgoJ1CCpsO7eTvzwYWjg8z/view",
+  "numero": 33
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "3 Brinquedos com Pratinho de Papel",
+  "capa": "assets/covers/032-3-brinquedos-com-pratinho-de-papel.jpg",
+  "link": "https://drive.google.com/file/d/1Bcm0prezg8X_KdEE4prRqFj1MtTzgyTv/view",
+  "numero": 32
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Peteca de Jornal",
+  "capa": "assets/covers/031-peteca-de-jornal.jpg",
+  "link": "https://drive.google.com/file/d/1AwsGoWdOQpeFGV6jK0BSWxFG8T7m7vpz/view",
+  "numero": 31
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Jogo da Memória de Natal com Tampinhas",
+  "capa": "assets/covers/030-jogo-da-memoria-de-natal-com-tampinhas.jpg",
+  "link": "https://drive.google.com/file/d/1k3YJPMLb5dRaEjxq_Z-69ZD1UyuqedMT/view",
+  "numero": 30
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "5 Brinquedos com uma Caixa de Papelão",
+  "capa": "assets/covers/029-5-brinquedos-com-uma-caixa-de-papelao.jpg",
+  "link": "https://drive.google.com/file/d/1e1Ug2lAM4ofe62upS6KwvKK0Hu65cRpk/view",
+  "numero": 29
+ },
+ {
+  "area": "projetos",
+  "tipo": "pdf",
+  "titulo": "Futebol de Sopro na Caixa de Sapato",
+  "capa": "assets/covers/028-futebol-de-sopro-na-caixa-de-sapato.jpg",
+  "link": "https://drive.google.com/file/d/162unJUx0bwy_J_wIyzqM0QRO31YeW1aE/view",
+  "numero": 28
+ }
+];
+const EXEMPLOS = CATALOGO_PDFS.concat([
+  {area:'videoaulas',tipo:'video',titulo:'Videoaulas chegando em breve 🎬',link:'#'},
+  {area:'bonus',tipo:'pdf',titulo:'Bônus pra imprimir chegando em breve 🖨️',link:'#'},
   {area:'gigantes',tipo:'pdf',titulo:'Forte de papelão gigante',idade:'6 a 12 anos',tempo:'2 horas',link:'#'},
   {area:'oficina',tipo:'pdf',titulo:'Certificado de Pequeno Inventor',idade:'todas',tempo:'—',link:'#'},
   {area:'colecao',tipo:'pdf',titulo:'Robô de caixa de sapato',idade:'6 a 10 anos',tempo:'45 min',link:'#'},
-];
+]);
 
 const PREMIOS = [10,20,30,40,50,15,25,35];
 const CORES   = ['#1d6fe0','#ff7a29','#22b573','#7c4dff','#ff5d8f','#ffc531','#00a8b5','#f04438'];
@@ -353,13 +766,13 @@ let estado = {
   email: localStorage.getItem('pi_email') || '',
   modo: 'basico',           // basico | premium | admin
   cupom: JSON.parse(localStorage.getItem('pi_cupom') || 'null'),
-  conteudos: JSON.parse(localStorage.getItem('pi_conteudos') || 'null') || structuredClone(EXEMPLOS),
+  conteudos: JSON.parse(localStorage.getItem('pi_conteudos_v2') || 'null') || structuredClone(EXEMPLOS),
   ofertaAtual: null,
   girando: false,
   rotacao: 0,
 };
 const salvar = () => {
-  localStorage.setItem('pi_conteudos', JSON.stringify(estado.conteudos));
+  localStorage.setItem('pi_conteudos_v2', JSON.stringify(estado.conteudos));
   localStorage.setItem('pi_cupom', JSON.stringify(estado.cupom));
 };
 const reais = v => 'R$ ' + v.toFixed(2).replace('.', ',');
@@ -445,22 +858,35 @@ function renderAreas(){
     el.addEventListener('click', () => abrirArea(el.dataset.area)));
 }
 
+let areaAberta = null;
 function abrirArea(id){
   const area = AREAS.find(a=>a.id===id);
   if(!temAcesso(area)){ abrirUpsell(area); return; }
+  areaAberta = area;
   $('#titulo-area').textContent = area.emoji + ' ' + area.nome;
   $('#desc-area').textContent = area.desc;
-  const itens = estado.conteudos.filter(c=>c.area===id);
-  $('#lista-conteudos').innerHTML = itens.length ? itens.map(c => `
-    <div class="item">
-      <div class="mini ${c.tipo==='video'?'mini-video':'mini-pdf'}">${c.tipo==='video'?'🎬':'📄'}</div>
-      <div class="info"><b>${esc(c.titulo)}</b>
-        <small>${[c.idade&&('👧 '+esc(c.idade)), c.tempo&&('⏱️ '+esc(c.tempo))].filter(Boolean).join(' · ') || (c.tipo==='video'?'Videoaula':'PDF pra baixar')}</small></div>
-      <a class="abrir" href="${esc(c.link||'#')}" ${c.link&&c.link!=='#'?'target="_blank" rel="noopener"':''}>${c.tipo==='video'?'Assistir':'Abrir'}</a>
-    </div>`).join('')
-    : '<div class="vazio">Nenhum conteúdo aqui ainda.<br>Adicione pelo painel admin 🛠️</div>';
+  $('#busca-area').value = '';
+  renderConteudos('');
   mostrar('area');
 }
+function renderConteudos(termo){
+  const t = (termo||'').trim().toLowerCase();
+  const itens = estado.conteudos.filter(c=>c.area===areaAberta.id &&
+    (!t || c.titulo.toLowerCase().includes(t)));
+  $('#lista-conteudos').innerHTML = itens.length
+    ? '<div class="grade-conteudos">' + itens.map(c => `
+      <a class="card-conteudo" href="${esc(c.link||'#')}" ${c.link&&c.link!=='#'?'target="_blank" rel="noopener"':''}>
+        <div class="capa-c">${c.capa?`<img src="${esc(c.capa)}" alt="" loading="lazy">`:''}
+          <span class="check">✓</span>
+          <span class="selo-pdf">${c.tipo==='video'?'🎬 VÍDEO':'📄 PDF'}</span></div>
+        <div class="titulo-c">${esc(c.titulo)}
+          ${[c.idade&&('👧 '+esc(c.idade)), c.tempo&&('⏱️ '+esc(c.tempo))].filter(Boolean).join(' · ')
+            ? '<small>'+[c.idade&&('👧 '+esc(c.idade)), c.tempo&&('⏱️ '+esc(c.tempo))].filter(Boolean).join(' · ')+'</small>' : ''}
+        </div>
+      </a>`).join('') + '</div>'
+    : '<div class="vazio">Nada encontrado aqui 🔍<br>Tenta outro nome de brinquedo.</div>';
+}
+$('#busca-area').addEventListener('input', e => renderConteudos(e.target.value));
 
 /* ================= UPSELL ================= */
 function abrirUpsell(area){
