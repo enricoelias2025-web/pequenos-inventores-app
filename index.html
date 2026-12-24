@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pequenos Inventores — Área de Membros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#1d6fe0; --azul-esc:#1557b8; --amarelo:#ffc531; --laranja:#ff7a29;
+  --verde:#22b573; --vermelho:#f04438; --roxo:#7c4dff; --rosa:#ff5d8f;
+  --fundo:#fff8ec; --card:#ffffff; --texto:#22304a; --muted:#6b7a90;
+  --borda:#f0e4cf; --sombra:0 6px 20px rgba(34,48,74,.10);
+  --raio:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--fundo);color:var(--texto);min-height:100vh}
+h1,h2,h3,.titulo{font-family:'Baloo 2',cursive}
+button{font-family:inherit;cursor:pointer;border:none}
+input,select{font-family:inherit}
+img{display:block}
+.oculto{display:none!important}
+
+/* ---------- barra demo ---------- */
+#barra-demo{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:90;
+  background:#22304a;color:#fff;border-radius:999px;padding:6px;display:flex;gap:4px;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:12px;max-width:96vw;flex-wrap:wrap;justify-content:center}
+#barra-demo span{padding:7px 8px 7px 12px;font-weight:800;opacity:.7}
+#barra-demo button{background:transparent;color:#fff;font-weight:800;padding:7px 12px;border-radius:999px;font-size:12px}
+#barra-demo button.ativo{background:var(--amarelo);color:#22304a}
+
+/* ---------- login ---------- */
+#tela-login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px 90px;
+  background:radial-gradient(600px 400px at 85% -5%,#ffe3a3 0,transparent 60%),
+             radial-gradient(500px 380px at -10% 100%,#cfe6ff 0,transparent 60%),var(--fundo)}
+.login-card{background:var(--card);border-radius:28px;box-shadow:var(--sombra);padding:30px 26px 26px;
+  width:100%;max-width:400px;text-align:center;border:2px solid var(--borda)}
+.login-card img.logo{width:118px;height:118px;object-fit:cover;border-radius:26px;margin:0 auto 14px}
+.login-card h1{font-size:27px;line-height:1.1;color:var(--azul-esc)}
+.login-card p{color:var(--muted);font-weight:700;margin:8px 0 20px;font-size:15px}
+.campo{text-align:left;margin-bottom:14px}
+.campo label{font-size:13px;font-weight:900;color:var(--texto);display:block;margin-bottom:6px}
+.campo input,.campo select{width:100%;padding:14px 16px;border:2px solid var(--borda);border-radius:14px;
+  font-size:16px;font-weight:700;background:#fffdf7;color:var(--texto);outline:none}
+.campo input:focus,.campo select:focus{border-color:var(--azul)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px 20px;
+  border-radius:16px;font-size:17px;font-weight:900;transition:transform .08s,filter .15s;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn-azul{background:var(--azul);color:#fff;box-shadow:0 6px 0 var(--azul-esc)}
+.btn-verde{background:var(--verde);color:#fff;box-shadow:0 6px 0 #178a57}
+.btn-laranja{background:var(--laranja);color:#fff;box-shadow:0 6px 0 #d95f14}
+.btn-claro{background:#eef4ff;color:var(--azul-esc)}
+.login-nota{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:16px;line-height:1.5}
+.erro{color:var(--vermelho);font-weight:800;font-size:13.5px;margin-top:10px;min-height:18px}
+
+/* ---------- app ---------- */
+#tela-app{max-width:980px;margin:0 auto;padding:0 16px 110px}
+.topo{position:sticky;top:0;z-index:50;background:rgba(255,248,236,.94);backdrop-filter:blur(8px);
+  display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:2px solid var(--borda)}
+.topo img{width:46px;height:46px;border-radius:13px;object-fit:cover}
+.topo .marca{flex:1;line-height:1.05}
+.topo .marca b{font-family:'Baloo 2';font-size:19px;color:var(--azul-esc);display:block}
+.topo .marca small{color:var(--muted);font-weight:800;font-size:12px}
+.selo-plano{background:var(--amarelo);color:#5c4300;font-weight:900;font-size:12px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.selo-plano.premium{background:linear-gradient(90deg,#ffc531,#ff7a29);color:#fff}
+.btn-sair{background:#fff;border:2px solid var(--borda);border-radius:12px;padding:8px 12px;font-weight:900;color:var(--muted);font-size:13px}
+
+.ola{margin:22px 0 6px;font-size:26px;color:var(--texto)}
+.ola-sub{color:var(--muted);font-weight:700;margin-bottom:18px}
+
+/* banner roleta */
+.banner-roleta{background:linear-gradient(120deg,var(--roxo),var(--rosa));border-radius:var(--raio);color:#fff;
+  padding:18px;display:flex;gap:14px;align-items:center;box-shadow:var(--sombra);margin-bottom:22px;cursor:pointer}
+.banner-roleta .icone{font-size:42px;line-height:1}
+.banner-roleta h3{font-size:20px;line-height:1.15}
+.banner-roleta p{font-weight:700;opacity:.92;font-size:14px}
+.banner-roleta .seta{margin-left:auto;font-size:26px;font-weight:900}
+
+.secao-titulo{font-size:21px;margin:8px 0 14px;display:flex;align-items:center;gap:8px}
+.grade{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:620px){.grade{grid-template-columns:1fr 1fr}}
+@media(min-width:920px){.grade{grid-template-columns:1fr 1fr 1fr}}
+
+.area{background:var(--card);border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra);
+  border:2px solid var(--borda);cursor:pointer;position:relative;text-align:left;width:100%;padding:0}
+.area .capa{position:relative;height:150px}
+.area .capa img{width:100%;height:100%;object-fit:cover}
+.area.bloqueada .capa img{filter:grayscale(.55) brightness(.72)}
+.area .cadeado{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:52px;
+  text-shadow:0 4px 14px rgba(0,0,0,.5)}
+.area .tag{position:absolute;top:12px;left:12px;font-size:11.5px;font-weight:900;padding:5px 11px;border-radius:999px;color:#fff}
+.tag-liberado{background:var(--verde)} .tag-premium{background:var(--laranja)} .tag-extra{background:var(--roxo)}
+.area .corpo{padding:15px 16px 17px}
+.area h3{font-size:19px;line-height:1.15;margin-bottom:5px}
+.area p{color:var(--muted);font-weight:700;font-size:14px;line-height:1.45}
+.area .meta{margin-top:11px;display:flex;align-items:center;gap:8px;font-weight:900;font-size:13.5px}
+.area .meta .qtd{color:var(--azul-esc);background:#eef4ff;padding:4px 10px;border-radius:999px}
+.area .meta .acao{margin-left:auto;color:var(--verde)}
+.area.bloqueada .meta .acao{color:var(--laranja)}
+
+/* ---------- lista de conteúdos ---------- */
+.voltar{background:#fff;border:2px solid var(--borda);border-radius:12px;padding:9px 14px;font-weight:900;color:var(--azul-esc);margin:18px 0 14px}
+.item{background:var(--card);border:2px solid var(--borda);border-radius:16px;padding:15px 16px;
+  display:flex;gap:13px;align-items:center;margin-bottom:11px;box-shadow:0 3px 10px rgba(34,48,74,.05)}
+.item .mini{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.mini-pdf{background:#ffe9e7}.mini-video{background:#e3edff}
+.item .info{flex:1;min-width:0}
+.item b{display:block;font-size:15.5px;line-height:1.25}
+.item small{color:var(--muted);font-weight:700}
+.item a.abrir{background:var(--azul);color:#fff;font-weight:900;text-decoration:none;padding:10px 16px;border-radius:12px;font-size:14px;white-space:nowrap}
+.item button.excluir{background:#fff1f0;color:var(--vermelho);font-weight:900;padding:10px 12px;border-radius:12px}
+.vazio{text-align:center;color:var(--muted);font-weight:800;padding:34px 16px;background:#fff;border:2px dashed var(--borda);border-radius:16px}
+
+/* ---------- modal ---------- */
+.fundo-modal{position:fixed;inset:0;background:rgba(24,34,54,.62);z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:620px){.fundo-modal{align-items:center;padding:20px}}
+.modal{background:#fff;width:100%;max-width:460px;border-radius:26px 26px 0 0;padding:26px 24px 30px;
+  max-height:92vh;overflow:auto;animation:sobe .25s ease;text-align:center;position:relative}
+@media(min-width:620px){.modal{border-radius:26px}}
+@keyframes sobe{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.modal .fechar{position:absolute;top:14px;right:14px;background:#f3f5f9;width:36px;height:36px;border-radius:50%;font-size:17px;font-weight:900;color:var(--muted)}
+.modal img.capa-modal{width:100%;height:170px;object-fit:cover;border-radius:18px;margin-bottom:16px}
+.modal h2{font-size:25px;line-height:1.15;margin-bottom:8px}
+.modal p{color:var(--muted);font-weight:700;line-height:1.5;margin-bottom:14px}
+.lista-beneficios{text-align:left;margin:0 auto 18px;max-width:340px;list-style:none}
+.lista-beneficios li{font-weight:800;padding:6px 0 6px 30px;position:relative}
+.lista-beneficios li::before{content:"✓";position:absolute;left:2px;color:var(--verde);font-weight:900}
+.preco-de{color:var(--muted);font-weight:800;text-decoration:line-through}
+.preco-por{font-family:'Baloo 2';font-size:40px;color:var(--verde);line-height:1;margin:2px 0 4px}
+.preco-nota{font-size:13px;color:var(--muted);font-weight:700;margin-bottom:18px}
+.cupom-aplicado{background:#e8f9f1;border:2px dashed var(--verde);color:#127a4c;font-weight:900;
+  border-radius:14px;padding:11px;margin-bottom:16px;font-size:14.5px}
+.garantia{font-size:13px;color:var(--muted);font-weight:700;margin-top:14px}
+
+/* ---------- roleta ---------- */
+.roleta-wrap{position:relative;width:270px;height:270px;margin:8px auto 6px}
+.ponteiro{position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:3;font-size:34px;
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+#roda{width:270px;height:270px;border-radius:50%;border:10px solid #fff;box-shadow:0 12px 34px rgba(34,48,74,.28);
+  transition:transform 4.6s cubic-bezier(.12,.8,.08,1);position:relative}
+#roda .centro{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:74px;height:74px;
+  background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.resultado-roleta{min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:8px 0 4px}
+.cupom{background:#fff7e0;border:2px dashed var(--amarelo);border-radius:14px;padding:12px 18px;font-weight:900;font-size:17px}
+.cupom b{color:var(--laranja);letter-spacing:1px}
+
+/* ---------- admin ---------- */
+.admin-card{background:var(--card);border:2px solid var(--borda);border-radius:var(--raio);padding:20px;box-shadow:var(--sombra);margin-bottom:18px}
+.admin-card h3{font-size:19px;margin-bottom:4px}
+.admin-card>p{color:var(--muted);font-weight:700;font-size:14px;margin-bottom:16px}
+.linha2{display:grid;grid-template-columns:1fr;gap:0 12px}
+@media(min-width:620px){.linha2{grid-template-columns:1fr 1fr}}
+.aviso-admin{background:#fff7e0;border:2px solid #ffe1a1;color:#7a5b00;font-weight:800;border-radius:16px;padding:14px 16px;margin-bottom:18px;font-size:14px;line-height:1.5}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#22304a;color:#fff;font-weight:900;
+  padding:13px 20px;border-radius:14px;z-index:120;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:14.5px;max-width:92vw;text-align:center}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<section id="tela-login">
+  <div class="login-card">
+    <img class="logo" src="assets/logo.jpg" alt="Pequenos Inventores">
+    <h1>Área de Membros</h1>
+    <p>Digite o e-mail que você usou na compra para acessar seus brinquedos 🧩</p>
+    <form id="form-login">
+      <div class="campo">
+        <label for="email">Seu e-mail</label>
+        <input id="email" type="email" placeholder="voce@email.com" autocomplete="email" required>
+      </div>
+      <button class="btn btn-azul" type="submit">Entrar e brincar →</button>
+      <div class="erro" id="erro-login"></div>
+    </form>
+    <p class="login-nota">🔒 Acesso liberado automaticamente após a confirmação do pagamento.<br>Não achou seu acesso? Confira a caixa de spam ou fale com o suporte.</p>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<section id="tela-app" class="oculto">
+  <header class="topo">
+    <img src="assets/logo.jpg" alt="Pequenos Inventores">
+    <div class="marca"><b>Pequenos Inventores</b><small id="email-logado"></small></div>
+    <span class="selo-plano" id="selo-plano">Kit Básico</span>
+    <button class="btn-sair" id="btn-sair">Sair</button>
+  </header>
+
+  <!-- HOME -->
+  <div id="visao-home">
+    <h2 class="ola" id="ola">Olá! 👋</h2>
+    <p class="ola-sub">Escolha uma área e bora montar o próximo brinquedo.</p>
+
+    <div class="banner-roleta" id="banner-roleta" role="button" tabindex="0">
+      <div class="icone">🎡</div>
+      <div>
+        <h3>Gire a roleta e ganhe desconto!</h3>
+        <p>Até 50% OFF pra desbloquear as áreas Premium.</p>
+      </div>
+      <div class="seta">›</div>
+    </div>
+
+    <h3 class="secao-titulo">🧰 Suas áreas</h3>
+    <div class="grade" id="grade-areas"></div>
+  </div>
+
+  <!-- CONTEÚDO DE UMA ÁREA -->
+  <div id="visao-area" class="oculto">
+    <button class="voltar" id="btn-voltar">← Voltar pras áreas</button>
+    <h2 class="secao-titulo" id="titulo-area"></h2>
+    <p class="ola-sub" id="desc-area"></p>
+    <div id="lista-conteudos"></div>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="visao-admin" class="oculto">
+    <button class="voltar" id="btn-voltar-admin">← Voltar pro app</button>
+    <h2 class="secao-titulo">🛠️ Painel do Enrico</h2>
+    <div class="aviso-admin">Protótipo: o que você adicionar aqui fica salvo <b>neste navegador</b> (localStorage) pra você testar a mecânica. Na versão de produção, os arquivos vão pra nuvem e o acesso libera sozinho pelo webhook da Cakto.</div>
+
+    <div class="admin-card">
+      <h3>➕ Adicionar PDF ou videoaula</h3>
+      <p>Escolha a área, dê um título e cole o link (Drive, YouTube não listado, Vimeo…) ou selecione o arquivo.</p>
+      <form id="form-conteudo">
+        <div class="linha2">
+          <div class="campo"><label>Área</label><select id="adm-area" required></select></div>
+          <div class="campo"><label>Tipo</label>
+            <select id="adm-tipo"><option value="pdf">📄 PDF</option><option value="video">🎬 Videoaula</option></select>
+          </div>
+        </div>
+        <div class="campo"><label>Título</label><input id="adm-titulo" placeholder="Ex.: Elevador de papelão e seringa" required></div>
+        <div class="linha2">
+          <div class="campo"><label>Idade indicada (opcional)</label><input id="adm-idade" placeholder="Ex.: 5 a 8 anos"></div>
+          <div class="campo"><label>Tempo / duração (opcional)</label><input id="adm-tempo" placeholder="Ex.: 30 min"></div>
+        </div>
+        <div class="campo"><label>Link do arquivo/vídeo</label><input id="adm-link" placeholder="https://…"></div>
+        <div class="campo"><label>…ou selecione o arquivo do seu computador</label><input id="adm-arquivo" type="file" accept=".pdf,video/*"></div>
+        <button class="btn btn-verde" type="submit">Salvar conteúdo</button>
+      </form>
+    </div>
+
+    <div class="admin-card">
+      <h3>📦 Conteúdos cadastrados</h3>
+      <p>Toque em 🗑️ pra remover. Os itens de exemplo também podem ser apagados.</p>
+      <div id="lista-admin"></div>
+    </div>
+
+    <div class="admin-card">
+      <h3>🔁 Restaurar exemplos</h3>
+      <p>Volta o app pro estado inicial de demonstração.</p>
+      <button class="btn btn-claro" id="btn-resetar" type="button">Restaurar dados de exemplo</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODAIS ============ -->
+<div id="modal-upsell" class="fundo-modal oculto">
+  <div class="modal">
+    <button class="fechar" data-fechar>✕</button>
+    <img class="capa-modal" id="upsell-capa" src="" alt="">
+    <h2 id="upsell-titulo"></h2>
+    <p id="upsell-texto"></p>
+    <ul class="lista-beneficios" id="upsell-beneficios"></ul>
+    <div class="cupom-aplicado oculto" id="upsell-cupom"></div>
+    <div class="preco-de" id="upsell-de"></div>
+    <div class="preco-por" id="upsell-por"></div>
+    <div class="preco-nota" id="upsell-nota"></div>
+    <a class="btn btn-verde" id="upsell-botao" href="#checkout-premium">🔓 Desbloquear agora</a>
+    <button class="btn btn-claro" id="upsell-roleta" style="margin-top:10px">🎡 Girar a roleta e pagar menos</button>
+    <p class="garantia">🛡️ 15 dias de garantia · Acesso imediato após o pagamento · Pix ou cartão</p>
+  </div>
+</div>
+
+<div id="modal-roleta" class="fundo-modal oculto">
+  <div class="modal">
+    <button class="fechar" data-fechar>✕</button>
+    <h2>🎡 Roleta do Inventor</h2>
+    <p>Gire e ganhe um cupom de desconto pra desbloquear as áreas Premium!</p>
+    <div class="roleta-wrap">
+      <div class="ponteiro">🔻</div>
+      <div id="roda"><div class="centro">🧩</div></div>
+    </div>
+    <div class="resultado-roleta" id="resultado-roleta">
+      <p style="margin:0">Boa sorte! 🍀</p>
+    </div>
+    <button class="btn btn-laranja" id="btn-girar">GIRAR AGORA</button>
+  </div>
+</div>
+
+<!-- barra de demonstração -->
+<nav id="barra-demo">
+  <span>DEMO:</span>
+  <button data-modo="basico" class="ativo">👩 Mãe · Básico</button>
+  <button data-modo="premium">⭐ Mãe · Premium</button>
+  <button data-modo="admin">🛠️ Admin</button>
+</nav>
+
+<script>
+/* ================= DADOS ================= */
+const AREAS = [
+  { id:'projetos', nome:'50 Projetos em PDF', emoji:'📄', capa:'assets/capa-projetos.jpg',
+    desc:'Os 50 brinquedos pra montar com o que você já tem em casa, passo a passo ilustrado.',
+    acesso:'basico', tag:'LIBERADO', tagClasse:'tag-liberado' },
+  { id:'videoaulas', nome:'20 Videoaulas', emoji:'🎬', capa:'assets/capa-videoaulas.jpg',
+    desc:'Monte junto com a gente, em vídeo, os brinquedos mais pedidos pelas crianças.',
+    acesso:'premium', tag:'PREMIUM', tagClasse:'tag-premium' },
+  { id:'bonus', nome:'Bônus pra Imprimir', emoji:'🖨️', capa:'assets/capa-bonus.jpg',
+    desc:'30 brinquedos pra imprimir, recortar e montar + 20 jogos imprimíveis pra família toda.',
+    acesso:'premium', tag:'PREMIUM', tagClasse:'tag-premium' },
+  { id:'gigantes', nome:'10 Construções Gigantes', emoji:'🏗️', capa:'assets/capa-oficina.jpg',
+    desc:'Projetos grandes de papelão pra transformar a sala numa oficina de verdade.',
+    acesso:'premium', tag:'PREMIUM', tagClasse:'tag-premium' },
+  { id:'oficina', nome:'Kit Oficina + Extras', emoji:'🏆', capa:'assets/capa-extras.jpg',
+    desc:'Certificado de Pequeno Inventor, passaporte de projetos e cartas de desafios criativos.',
+    acesso:'premium', tag:'PREMIUM', tagClasse:'tag-premium' },
+  { id:'colecao', nome:'Coleção Completa +100', emoji:'🚀', capa:'assets/capa-jogos.jpg',
+    desc:'Mais de 100 projetos extras pra nunca ficar sem ideia nas férias. Área especial.',
+    acesso:'extra', tag:'ESPECIAL', tagClasse:'tag-extra' },
+];
+
+const OFERTAS = {
+  premium:{ titulo:'Desbloqueie o Kit Premium ⭐', checkout:'#checkout-premium',
+    texto:'Você já tem os 50 projetos. Com o Premium, a diversão dobra — e você não precisa pensar em nada, é só seguir junto.',
+    beneficios:['20 videoaulas passo a passo','30 brinquedos pra imprimir e recortar','10 construções gigantes de papelão','20 jogos imprimíveis + Kit Oficina','Certificado, passaporte e desafios'],
+    de:47, por:27 },
+  extra:{ titulo:'Coleção Completa +100 🚀', checkout:'#checkout-colecao',
+    texto:'Pra quem já montou tudo e quer mais: são mais de 100 projetos novos, com atualizações nas férias.',
+    beneficios:['+100 projetos em PDF ilustrados','Novos projetos toda temporada','Desafios semanais pra família'],
+    de:37, por:19.90 },
+};
+
+const EXEMPLOS = [
+  {area:'projetos',tipo:'pdf',titulo:'Elevador de papelão e seringa',idade:'6 a 10 anos',tempo:'40 min',link:'#'},
+  {area:'projetos',tipo:'pdf',titulo:'Pinball com pontuação',idade:'7 a 12 anos',tempo:'1 hora',link:'#'},
+  {area:'projetos',tipo:'pdf',titulo:'Lanterna mágica',idade:'4 a 8 anos',tempo:'20 min',link:'#'},
+  {area:'projetos',tipo:'pdf',titulo:'Corrida de foguetes',idade:'5 a 10 anos',tempo:'35 min',link:'#'},
+  {area:'projetos',tipo:'pdf',titulo:'Vulcão que entra em erupção',idade:'6 a 12 anos',tempo:'30 min',link:'#'},
+  {area:'projetos',tipo:'pdf',titulo:'Sapinho pula-pula',idade:'3 a 6 anos',tempo:'15 min',link:'#'},
+  {area:'videoaulas',tipo:'video',titulo:'Aula 1 — Elevador passo a passo',idade:'6 a 10 anos',tempo:'12 min',link:'#'},
+  {area:'videoaulas',tipo:'video',titulo:'Aula 2 — Pinball sem erro',idade:'7 a 12 anos',tempo:'15 min',link:'#'},
+  {area:'bonus',tipo:'pdf',titulo:'30 brinquedos pra imprimir e recortar',idade:'4 a 10 anos',tempo:'—',link:'#'},
+  {area:'bonus',tipo:'pdf',titulo:'20 jogos imprimíveis',idade:'5 a 12 anos',tempo:'—',link:'#'},
+  {area:'gigantes',tipo:'pdf',titulo:'Forte de papelão gigante',idade:'6 a 12 anos',tempo:'2 horas',link:'#'},
+  {area:'oficina',tipo:'pdf',titulo:'Certificado de Pequeno Inventor',idade:'todas',tempo:'—',link:'#'},
+  {area:'colecao',tipo:'pdf',titulo:'Robô de caixa de sapato',idade:'6 a 10 anos',tempo:'45 min',link:'#'},
+];
+
+const PREMIOS = [10,20,30,40,50,15,25,35];
+const CORES   = ['#1d6fe0','#ff7a29','#22b573','#7c4dff','#ff5d8f','#ffc531','#00a8b5','#f04438'];
+
+/* ================= ESTADO ================= */
+const $ = s => document.querySelector(s);
+let estado = {
+  email: localStorage.getItem('pi_email') || '',
+  modo: 'basico',           // basico | premium | admin
+  cupom: JSON.parse(localStorage.getItem('pi_cupom') || 'null'),
+  conteudos: JSON.parse(localStorage.getItem('pi_conteudos') || 'null') || structuredClone(EXEMPLOS),
+  ofertaAtual: null,
+  girando: false,
+  rotacao: 0,
+};
+const salvar = () => {
+  localStorage.setItem('pi_conteudos', JSON.stringify(estado.conteudos));
+  localStorage.setItem('pi_cupom', JSON.stringify(estado.cupom));
+};
+const reais = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){
+  document.querySelector('.toast')?.remove();
+  const t = document.createElement('div'); t.className='toast'; t.textContent=msg;
+  document.body.appendChild(t); setTimeout(()=>t.remove(), 3400);
+}
+const temAcesso = area =>
+  area.acesso === 'basico' ||
+  (area.acesso === 'premium' && estado.modo !== 'basico') ||
+  (area.acesso === 'extra' && estado.modo === 'admin');
+
+/* ================= LOGIN ================= */
+$('#form-login').addEventListener('submit', e => {
+  e.preventDefault();
+  const email = $('#email').value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    $('#erro-login').textContent = 'Hmm, esse e-mail não parece válido. Confere pra gente?';
+    return;
+  }
+  estado.email = email;
+  localStorage.setItem('pi_email', email);
+  entrar();
+});
+function entrar(){
+  $('#tela-login').classList.add('oculto');
+  $('#tela-app').classList.remove('oculto');
+  $('#email-logado').textContent = estado.email;
+  const nome = estado.email.split('@')[0].split(/[._-]/)[0];
+  $('#ola').textContent = 'Olá, ' + nome.charAt(0).toUpperCase() + nome.slice(1) + '! 👋';
+  mostrar('home'); renderAreas();
+}
+$('#btn-sair').addEventListener('click', () => {
+  localStorage.removeItem('pi_email'); estado.email='';
+  $('#tela-app').classList.add('oculto');
+  $('#tela-login').classList.remove('oculto');
+});
+
+/* ================= NAVEGAÇÃO ================= */
+function mostrar(visao){
+  $('#visao-home').classList.toggle('oculto', visao!=='home');
+  $('#visao-area').classList.toggle('oculto', visao!=='area');
+  $('#visao-admin').classList.toggle('oculto', visao!=='admin');
+  window.scrollTo({top:0});
+}
+$('#btn-voltar').addEventListener('click', ()=>{ mostrar('home'); renderAreas(); });
+$('#btn-voltar-admin').addEventListener('click', ()=>{ mostrar('home'); renderAreas(); });
+
+document.querySelectorAll('#barra-demo button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#barra-demo button').forEach(x=>x.classList.remove('ativo'));
+  b.classList.add('ativo');
+  estado.modo = b.dataset.modo;
+  if(!estado.email){ estado.email='demo@pequenosinventores.com.br'; localStorage.setItem('pi_email',estado.email); entrar(); }
+  const selo = $('#selo-plano');
+  if(estado.modo==='premium'){ selo.textContent='⭐ Kit Premium'; selo.classList.add('premium'); }
+  else if(estado.modo==='admin'){ selo.textContent='🛠️ Admin'; selo.classList.add('premium'); }
+  else { selo.textContent='Kit Básico'; selo.classList.remove('premium'); }
+  if(estado.modo==='admin'){ mostrar('admin'); renderAdmin(); }
+  else { mostrar('home'); renderAreas(); }
+  toast(estado.modo==='basico' ? '👩 Visão de quem comprou só o Básico (R$10)'
+      : estado.modo==='premium' ? '⭐ Visão de quem comprou o Premium (R$27)'
+      : '🛠️ Painel admin: adicione PDFs e videoaulas');
+}));
+
+/* ================= ÁREAS ================= */
+function renderAreas(){
+  $('#grade-areas').innerHTML = AREAS.map(area => {
+    const liberada = temAcesso(area);
+    const qtd = estado.conteudos.filter(c=>c.area===area.id).length;
+    return `<button class="area ${liberada?'':'bloqueada'}" data-area="${area.id}">
+      <div class="capa"><img src="${area.capa}" alt="">
+        <span class="tag ${liberada?'tag-liberado':area.tagClasse}">${liberada?'✓ LIBERADO':area.tag}</span>
+        ${liberada?'':'<div class="cadeado">🔒</div>'}
+      </div>
+      <div class="corpo"><h3>${area.emoji} ${area.nome}</h3><p>${area.desc}</p>
+        <div class="meta"><span class="qtd">${qtd} ${qtd===1?'item':'itens'}</span>
+        <span class="acao">${liberada?'Abrir →':'🔓 Desbloquear'}</span></div>
+      </div></button>`;
+  }).join('');
+  document.querySelectorAll('[data-area]').forEach(el =>
+    el.addEventListener('click', () => abrirArea(el.dataset.area)));
+}
+
+function abrirArea(id){
+  const area = AREAS.find(a=>a.id===id);
+  if(!temAcesso(area)){ abrirUpsell(area); return; }
+  $('#titulo-area').textContent = area.emoji + ' ' + area.nome;
+  $('#desc-area').textContent = area.desc;
+  const itens = estado.conteudos.filter(c=>c.area===id);
+  $('#lista-conteudos').innerHTML = itens.length ? itens.map(c => `
+    <div class="item">
+      <div class="mini ${c.tipo==='video'?'mini-video':'mini-pdf'}">${c.tipo==='video'?'🎬':'📄'}</div>
+      <div class="info"><b>${esc(c.titulo)}</b>
+        <small>${[c.idade&&('👧 '+esc(c.idade)), c.tempo&&('⏱️ '+esc(c.tempo))].filter(Boolean).join(' · ') || (c.tipo==='video'?'Videoaula':'PDF pra baixar')}</small></div>
+      <a class="abrir" href="${esc(c.link||'#')}" ${c.link&&c.link!=='#'?'target="_blank" rel="noopener"':''}>${c.tipo==='video'?'Assistir':'Abrir'}</a>
+    </div>`).join('')
+    : '<div class="vazio">Nenhum conteúdo aqui ainda.<br>Adicione pelo painel admin 🛠️</div>';
+  mostrar('area');
+}
+
+/* ================= UPSELL ================= */
+function abrirUpsell(area){
+  const oferta = OFERTAS[area.acesso];
+  estado.ofertaAtual = oferta;
+  $('#upsell-capa').src = area.capa;
+  $('#upsell-titulo').textContent = oferta.titulo;
+  $('#upsell-texto').textContent = oferta.texto;
+  $('#upsell-beneficios').innerHTML = oferta.beneficios.map(b=>`<li>${b}</li>`).join('');
+  const cupom = estado.cupom;
+  const precoFinal = cupom ? oferta.por * (1 - cupom.desconto/100) : oferta.por;
+  $('#upsell-cupom').classList.toggle('oculto', !cupom);
+  if(cupom) $('#upsell-cupom').textContent = `🎡 Cupom ${cupom.codigo} aplicado: ${cupom.desconto}% OFF!`;
+  $('#upsell-de').textContent = 'De ' + reais(oferta.de);
+  $('#upsell-por').textContent = reais(precoFinal);
+  $('#upsell-nota').textContent = cupom
+    ? `Você economiza ${reais(oferta.de - precoFinal)} · pagamento único, sem mensalidade`
+    : 'Pagamento único, sem mensalidade · Pix ou cartão';
+  const botao = $('#upsell-botao');
+  botao.href = oferta.checkout + (cupom ? '?cupom=' + cupom.codigo : '');
+  botao.textContent = '🔓 Desbloquear por ' + reais(precoFinal);
+  $('#modal-upsell').classList.remove('oculto');
+}
+$('#upsell-roleta').addEventListener('click', () => {
+  $('#modal-upsell').classList.add('oculto');
+  abrirRoleta();
+});
+document.querySelectorAll('[data-fechar]').forEach(b =>
+  b.addEventListener('click', () => b.closest('.fundo-modal').classList.add('oculto')));
+document.querySelectorAll('.fundo-modal').forEach(m =>
+  m.addEventListener('click', e => { if(e.target===m) m.classList.add('oculto'); }));
+
+/* ================= ROLETA ================= */
+(function desenharRoda(){
+  const fatia = 360 / PREMIOS.length;
+  const grad = PREMIOS.map((p,i)=>`${CORES[i]} ${i*fatia}deg ${(i+1)*fatia}deg`).join(',');
+  const roda = $('#roda');
+  roda.style.background = `conic-gradient(from ${-fatia/2}deg, ${grad})`;
+  PREMIOS.forEach((p,i)=>{
+    const rotulo = document.createElement('div');
+    rotulo.textContent = p + '%';
+    rotulo.style.cssText = `position:absolute;left:50%;top:50%;font-family:'Baloo 2';font-weight:800;
+      font-size:21px;color:#fff;text-shadow:0 2px 5px rgba(0,0,0,.35);
+      transform:translate(-50%,-50%) rotate(${i*fatia}deg) translateY(-102px)`;
+    roda.appendChild(rotulo);
+  });
+})();
+function abrirRoleta(){ $('#modal-roleta').classList.remove('oculto'); }
+$('#banner-roleta').addEventListener('click', abrirRoleta);
+
+$('#btn-girar').addEventListener('click', () => {
+  if(estado.girando) return;
+  estado.girando = true;
+  const btn = $('#btn-girar');
+  btn.disabled = true; btn.textContent = 'Girando… 🍀'; btn.style.opacity = .65;
+  $('#resultado-roleta').innerHTML = '<p style="margin:0">Torce aí! 🤞</p>';
+
+  // pesos: descontos menores saem mais (ajuste na produção conforme a margem)
+  const pesos = [26,20,15,8,4,14,9,4];
+  let r = Math.random()*100, idx = 0;
+  while(r > pesos[idx]){ r -= pesos[idx]; idx++; }
+  const desconto = PREMIOS[idx];
+  const fatia = 360 / PREMIOS.length;
+  const destino = 360*6 - idx*fatia + (Math.random()*fatia*.5 - fatia*.25);
+  estado.rotacao += destino - (estado.rotacao % 360);
+  $('#roda').style.transform = `rotate(${estado.rotacao}deg)`;
+
+  setTimeout(() => {
+    estado.girando = false;
+    btn.disabled = false; btn.style.opacity = 1; btn.textContent = 'GIRAR DE NOVO';
+    estado.cupom = { desconto, codigo:'INVENTOR' + desconto };
+    salvar();
+    $('#resultado-roleta').innerHTML = `
+      <div style="font-family:'Baloo 2';font-size:24px;color:var(--verde)">🎉 Você ganhou ${desconto}% OFF!</div>
+      <div class="cupom">Cupom: <b>${estado.cupom.codigo}</b></div>
+      <p style="margin:0;font-size:13.5px">Já aplicado nas áreas bloqueadas. É só tocar num cadeado 🔒</p>`;
+  }, 4750);
+});
+
+/* ================= ADMIN ================= */
+$('#adm-area').innerHTML = AREAS.map(a=>`<option value="${a.id}">${a.emoji} ${a.nome}</option>`).join('');
+
+function renderAdmin(){
+  $('#lista-admin').innerHTML = estado.conteudos.length ? estado.conteudos.map((c,i)=>{
+    const area = AREAS.find(a=>a.id===c.area);
+    return `<div class="item">
+      <div class="mini ${c.tipo==='video'?'mini-video':'mini-pdf'}">${c.tipo==='video'?'🎬':'📄'}</div>
+      <div class="info"><b>${esc(c.titulo)}</b><small>${area?area.nome:c.area}${c.arquivo?' · 📎 '+esc(c.arquivo):''}</small></div>
+      <button class="excluir" data-excluir="${i}" title="Excluir">🗑️</button>
+    </div>`;
+  }).join('') : '<div class="vazio">Nenhum conteúdo cadastrado.</div>';
+  document.querySelectorAll('[data-excluir]').forEach(b => b.addEventListener('click', () => {
+    const removido = estado.conteudos.splice(+b.dataset.excluir, 1)[0];
+    salvar(); renderAdmin();
+    toast('🗑️ Removido: ' + removido.titulo);
+  }));
+}
+
+$('#form-conteudo').addEventListener('submit', e => {
+  e.preventDefault();
+  const arquivo = $('#adm-arquivo').files[0];
+  const novo = {
+    area: $('#adm-area').value,
+    tipo: $('#adm-tipo').value,
+    titulo: $('#adm-titulo').value.trim(),
+    idade: $('#adm-idade').value.trim(),
+    tempo: $('#adm-tempo').value.trim(),
+    link: $('#adm-link').value.trim() || '#',
+    arquivo: arquivo ? arquivo.name : '',
+  };
+  if(arquivo && !$('#adm-link').value.trim()){
+    novo.link = URL.createObjectURL(arquivo); // prévia local; na produção vai pro storage
+  }
+  estado.conteudos.unshift(novo);
+  salvar(); renderAdmin();
+  e.target.reset();
+  toast('✅ Conteúdo salvo em ' + AREAS.find(a=>a.id===novo.area).nome);
+});
+
+$('#btn-resetar').addEventListener('click', () => {
+  estado.conteudos = structuredClone(EXEMPLOS);
+  estado.cupom = null;
+  salvar(); renderAdmin();
+  toast('🔁 Exemplos restaurados');
+});
+
+/* ================= INÍCIO ================= */
+if(estado.email) entrar();
+</script>
+</body>
+</html>
