@@ -192,6 +192,160 @@ img{display:block}
 .aviso-admin{background:#fff7e0;border:2px solid #ffe1a1;color:#7a5b00;font-weight:800;border-radius:16px;padding:14px 16px;margin-bottom:18px;font-size:14px;line-height:1.5}
 .toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#22304a;color:#fff;font-weight:900;
   padding:13px 20px;border-radius:14px;z-index:120;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:14.5px;max-width:92vw;text-align:center}
+
+/* ---------- extras imprimíveis (Kit Oficina) ---------- */
+.card-extra{border:none;border-radius:16px;padding:18px;text-align:left;color:#fff;cursor:pointer;
+  background:linear-gradient(140deg,var(--cor1),var(--cor2));box-shadow:0 6px 16px rgba(34,48,74,.18);
+  display:flex;flex-direction:column;gap:6px;min-height:168px;position:relative;overflow:hidden}
+.card-extra::after{content:"★";position:absolute;right:10px;top:2px;font-size:44px;opacity:.28;transform:rotate(18deg)}
+.card-extra .extra-emoji{font-size:38px;line-height:1}
+.card-extra b{font-family:'Baloo 2';font-size:19px;line-height:1.15}
+.card-extra small{font-weight:700;opacity:.94;line-height:1.4;font-size:13.5px}
+.card-extra .extra-acao{margin-top:auto;background:rgba(255,255,255,.95);color:#22304a;font-weight:900;
+  font-size:13px;padding:8px 12px;border-radius:999px;align-self:flex-start}
+.info-bonus{background:#fff;border:2px solid var(--borda);border-radius:16px;padding:18px;display:flex;gap:14px;
+  align-items:flex-start;margin-bottom:12px;box-shadow:0 3px 10px rgba(34,48,74,.05)}
+.info-bonus .mini{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:27px;flex-shrink:0}
+.info-bonus b{font-family:'Baloo 2';font-size:18px;display:block;line-height:1.2}
+.info-bonus p{color:var(--muted);font-weight:700;font-size:14px;line-height:1.45;margin-top:3px}
+.selo-preparo{display:inline-block;background:#fff3d6;color:#8a5d00;font-weight:900;font-size:11.5px;
+  padding:4px 10px;border-radius:999px;margin-top:8px}
+#tela-extra{position:fixed;inset:0;z-index:95;overflow-y:auto;padding:16px 12px 60px;
+  background:radial-gradient(520px 340px at 90% -5%,#ffe3a3 0,transparent 60%),
+             radial-gradient(460px 340px at -10% 105%,#cfe6ff 0,transparent 60%),var(--fundo)}
+.extra-toolbar{max-width:1120px;margin:0 auto 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.extra-toolbar h2{flex:1;font-size:21px;color:var(--azul-esc);min-width:180px}
+.btn-imprimir{background:var(--verde);color:#fff;box-shadow:0 5px 0 #178a57;border-radius:14px;
+  padding:13px 20px;font-weight:900;font-size:16px}
+.btn-imprimir:active{transform:scale(.98)}
+.extra-dica{max-width:1120px;margin:0 auto 16px;color:var(--muted);font-weight:700;font-size:14px;line-height:1.5}
+.folha-wrap{margin:0 auto;container-type:inline-size}
+.folha-wrap.retrato{max-width:800px}
+.folha-wrap.paisagem{max-width:1120px}
+.pagina{background:#fff;border-radius:16px;box-shadow:0 14px 38px rgba(34,48,74,.18);
+  padding:3.6cqw;position:relative;overflow:hidden;margin-bottom:26px;color:#22304a;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pagina.retrato{aspect-ratio:210/297}
+.pagina.paisagem{aspect-ratio:297/210}
+.pagina h2{font-family:'Baloo 2';line-height:1.08}
+.deco{position:absolute;line-height:1;pointer-events:none;font-weight:900}
+.campo-editavel{background:transparent;border:none;border-bottom:.45cqw dashed #ffb03a;outline:none;
+  font-family:'Baloo 2';color:var(--azul-esc);text-align:center;padding:0 .6cqw;max-width:100%}
+.campo-editavel::placeholder{color:#b7c3d4}
+.campo-editavel:focus{border-bottom-color:var(--azul);background:#fff8ec}
+.caixinha{display:inline-block;width:2.4cqw;height:2.4cqw;min-width:16px;min-height:16px;flex-shrink:0;
+  border:.42cqw solid var(--cor,#1d6fe0);border-radius:.9cqw;background:#fff;vertical-align:-.55cqw}
+/* certificado */
+.pagina.certificado{box-shadow:inset 0 0 0 .6cqw #ffc531,inset 0 0 0 1.15cqw #fff,
+  inset 0 0 0 1.7cqw #1d6fe0,0 14px 38px rgba(34,48,74,.18);padding:5.4cqw 6.4cqw}
+.cert-moldura{position:absolute;inset:2.9cqw;border:.38cqw dashed #ff7a29;border-radius:2.6cqw;pointer-events:none}
+.cert-miolo{height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+.cert-logo{height:11.5cqw;object-fit:contain}
+.cert-titulo{font-size:5.6cqw;color:var(--azul-esc);letter-spacing:.02em;margin-top:.4cqw}
+.cert-titulo .destaque{color:#ff7a29}
+.cert-sub{font-size:2.5cqw;font-weight:900;color:#8a6d3b;letter-spacing:.34em;text-transform:uppercase}
+.cert-texto{font-size:2.6cqw;font-weight:700;line-height:1.5;color:#41526e;max-width:63cqw}
+.cert-nome{font-size:6.2cqw;width:62cqw;margin:1.2cqw 0 .6cqw;color:#e05a00}
+.cert-rodape{margin-top:auto;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:3cqw;padding:0 16cqw 1.6cqw 15cqw}
+.cert-assinatura{width:30cqw;text-align:center;font-size:1.95cqw;font-weight:800;color:#6b7a90}
+.cert-assinatura .linha{border-bottom:.32cqw solid #c9d4e4;height:3.6cqw;display:flex;align-items:flex-end;justify-content:center}
+.cert-data{font-size:2.5cqw;font-weight:900;color:#41526e;border:none;background:transparent;
+  font-family:'Nunito';text-align:center;outline:none;width:26cqw}
+.cert-capivara{position:absolute;right:3.2cqw;bottom:2cqw;width:15.5cqw;filter:drop-shadow(0 8px 10px rgba(34,48,74,.22))}
+.cert-selo{position:absolute;left:4.6cqw;bottom:4.4cqw;width:13.5cqw;height:13.5cqw;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffd968,#ffc531 62%,#f5a623);color:#7a4d00;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  font-family:'Baloo 2';font-weight:800;font-size:1.95cqw;line-height:1.12;transform:rotate(-11deg);
+  border:.5cqw dashed #fff;box-shadow:0 0 0 .45cqw #f5a623}
+.cert-selo .estrela{font-size:3.6cqw;line-height:1}
+/* cabeçalho das folhas retrato */
+.folha-topo{display:flex;align-items:center;gap:2.31cqw;margin-bottom:2.18cqw}
+.folha-topo .logo-folha{width:20.40cqw;object-fit:contain}
+.folha-topo .capivara-folha{width:11.56cqw;margin-left:auto;filter:drop-shadow(0 6px 8px rgba(34,48,74,.2))}
+.folha-titulo{font-size:4.35cqw;color:var(--azul-esc)}
+.folha-titulo .destaque{color:#ff7a29}
+.folha-sub{font-size:2.04cqw;font-weight:800;color:#6b7a90;line-height:1.45;margin-top:0.68cqw}
+/* passaporte */
+.pass-identidade{display:flex;gap:2.72cqw;background:#fff8ec;border:0.306cqw dashed #ffb03a;border-radius:2.31cqw;padding:2.45cqw}
+.pass-foto{width:21.08cqw;aspect-ratio:3/3.7;background:#fff;border:0.306cqw dashed #9db8d9;border-radius:1.77cqw;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.68cqw;text-align:center;
+  color:#7d90ab;font-weight:900;font-size:1.70cqw;padding:1.36cqw;flex-shrink:0}
+.pass-foto .foto-icone{font-size:5.44cqw;line-height:1}
+.pass-campos{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:1.50cqw}
+.pass-campo label{display:block;font-size:1.63cqw;font-weight:900;color:#8a6d3b;letter-spacing:.14em;text-transform:uppercase}
+.pass-campo input{width:100%;font-size:2.99cqw;text-align:left;padding:0.272cqw 0.136cqw}
+.pass-campo input.pequeno{font-size:2.45cqw}
+.pass-linha2{display:grid;grid-template-columns:1fr 1.5fr;gap:2.31cqw}
+.pass-conquistas{display:grid;grid-template-columns:repeat(3,1fr);gap:2.04cqw;margin-top:2.72cqw}
+.conquista{border-radius:2.04cqw;padding:2.04cqw 1.36cqw;text-align:center;color:#fff}
+.conquista .medalha{font-size:4.76cqw;line-height:1.1}
+.conquista b{font-family:'Baloo 2';font-size:2.31cqw;display:block;line-height:1.15}
+.conquista small{font-weight:800;font-size:1.70cqw;opacity:.95;line-height:1.3;display:block}
+.pass-instrucao{margin-top:2.72cqw;background:#eef4ff;border-radius:2.04cqw;padding:2.31cqw 2.58cqw;
+  font-size:2.07cqw;font-weight:800;line-height:1.55;color:#2c4a73}
+.pass-grade{display:grid;grid-template-columns:repeat(5,1fr);gap:1.16cqw}
+.pass-celula{border:0.326cqw solid var(--cor);background:var(--cor-clara);border-radius:1.63cqw;
+  padding:0.75cqw 0.88cqw 1.02cqw;text-align:center}
+.pass-celula .topo-celula{display:flex;align-items:center;justify-content:space-between}
+.pass-celula .numero{font-family:'Baloo 2';font-weight:800;font-size:2.38cqw;color:var(--cor)}
+.pass-celula .carimbo{font-size:4.35cqw;line-height:1;color:var(--cor)}
+.pass-celula .nome-brinquedo{border-bottom:0.231cqw dotted #a9bcd4;height:2.04cqw;margin-top:0.476cqw}
+/* desafios */
+.grade-desafios{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3cqw}
+.carta-desafio{border:0.286cqw dashed #a9bcd4;border-radius:2.18cqw;overflow:hidden;display:flex;flex-direction:column;background:#fff;position:relative}
+.carta-desafio .tesoura{position:absolute;top:0.408cqw;right:0.82cqw;font-size:1.77cqw;color:#8fa5bf;z-index:2}
+.carta-cabeca{background:var(--cor);color:#fff;padding:1.25cqw 1.7cqw;display:flex;gap:1.3cqw;align-items:center}
+.carta-numero{background:#fff;color:var(--cor);font-family:'Baloo 2';font-weight:800;font-size:2.9cqw;
+  width:4.8cqw;height:4.8cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.carta-cabeca b{font-family:'Baloo 2';font-size:2.5cqw;line-height:1.12}
+.carta-corpo{padding:1.45cqw 1.8cqw 1.6cqw;display:flex;flex-direction:column;gap:1.15cqw;flex:1}
+.carta-corpo p{font-size:1.95cqw;font-weight:700;line-height:1.34;color:#41526e;flex:1}
+.carta-meta{display:flex;flex-wrap:wrap;gap:0.82cqw}
+.carta-meta span{background:var(--cor-clara);color:#33475f;font-weight:900;font-size:1.95cqw;
+  padding:0.612cqw 1.22cqw;border-radius:999px}
+/* oficina */
+.ofi-passos{display:grid;grid-template-columns:repeat(3,1fr);gap:2.04cqw;margin-bottom:2.72cqw}
+.ofi-passo{border-radius:2.04cqw;padding:1.85cqw;color:#fff}
+.ofi-passo .icone{font-size:4.35cqw;line-height:1.1}
+.ofi-passo b{font-family:'Baloo 2';font-size:2.38cqw;display:block;line-height:1.15;margin:0.544cqw 0}
+.ofi-passo p{font-size:1.72cqw;font-weight:700;line-height:1.4;opacity:.96}
+.ofi-secao{font-size:3.13cqw;color:var(--azul-esc);margin:0.68cqw 0 1.77cqw}
+.ofi-checklist{display:grid;grid-template-columns:1fr 1fr;gap:1.05cqw 2.4cqw}
+.ofi-item{display:flex;align-items:center;gap:1.3cqw;font-size:1.92cqw;font-weight:800;color:#33475f;
+  background:#fffdf7;border:0.231cqw solid #f0e4cf;border-radius:1.50cqw;padding:.95cqw 1.4cqw}
+.ofi-dica{margin-top:2cqw;background:#e8f9f1;border:0.272cqw dashed #22b573;border-radius:2.04cqw;
+  padding:1.8cqw 2.2cqw;font-size:1.88cqw;font-weight:800;line-height:1.5;color:#14532d}
+.grade-etiquetas{display:grid;grid-template-columns:1fr 1fr;gap:1.63cqw;margin-bottom:2.99cqw}
+.etiqueta{border:0.306cqw dashed var(--cor);background:var(--cor-clara);border-radius:2.04cqw;
+  padding:1.77cqw 2.31cqw;display:flex;align-items:center;gap:2.04cqw;position:relative}
+.etiqueta .tesoura{position:absolute;top:0.340cqw;right:0.82cqw;font-size:1.70cqw;color:#8fa5bf}
+.etiqueta .icone{font-size:4.49cqw;line-height:1}
+.etiqueta b{font-family:'Baloo 2';font-size:2.79cqw;color:#22304a;line-height:1.1;display:block}
+.etiqueta small{font-weight:800;color:#6b7a90;font-size:1.67cqw}
+.ofi-regras{display:grid;grid-template-columns:1fr 1fr;gap:1.50cqw 2.72cqw;margin-bottom:2.86cqw}
+.ofi-regra{display:flex;gap:1.63cqw;align-items:flex-start;font-size:2.01cqw;font-weight:800;line-height:1.45;color:#41526e}
+.ofi-regra .icone{font-size:3.13cqw;line-height:1.1;flex-shrink:0}
+.ofi-rotina{display:grid;grid-template-columns:repeat(4,1fr);gap:1.77cqw}
+.ofi-etapa{text-align:center;border-radius:2.04cqw;padding:1.90cqw 1.09cqw;color:#fff}
+.ofi-etapa .icone{font-size:3.81cqw;line-height:1.1}
+.ofi-etapa b{font-family:'Baloo 2';font-size:2.24cqw;display:block}
+.ofi-etapa small{font-weight:800;font-size:1.63cqw;opacity:.96;line-height:1.3;display:block}
+/* impressão: só a folha do extra, A4 limpo */
+@media print{
+  body>*{display:none!important}
+  body>#tela-extra{display:block!important;position:static;overflow:visible;padding:0;background:#fff}
+  .nao-imprime{display:none!important}
+  .folha-wrap{max-width:none!important}
+  .pagina{box-shadow:none;border-radius:0;margin:0;width:100%;page-break-after:always;break-after:page}
+  .pagina:last-child{page-break-after:auto;break-after:auto}
+  .pagina.retrato{height:277mm;aspect-ratio:auto}
+  .pagina.paisagem{height:190mm;aspect-ratio:auto}
+  .pagina.certificado{box-shadow:inset 0 0 0 .6cqw #ffc531,inset 0 0 0 1.15cqw #fff,inset 0 0 0 1.7cqw #1d6fe0}
+  .campo-editavel{background:transparent!important}
+  .campo-editavel::placeholder{color:transparent}
+  input[type="date"]::-webkit-calendar-picker-indicator{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -359,6 +513,18 @@ img{display:block}
   </div>
 </div>
 
+<!-- ============ EXTRA IMPRIMÍVEL (Kit Oficina) ============ -->
+<style id="regra-pagina"></style>
+<section id="tela-extra" class="oculto">
+  <div class="extra-toolbar nao-imprime">
+    <button class="voltar" id="btn-fechar-extra" style="margin:0">← Voltar</button>
+    <h2 id="extra-titulo"></h2>
+    <button class="btn-imprimir" id="btn-imprimir-extra">🖨️ Imprimir / Salvar PDF</button>
+  </div>
+  <p class="extra-dica nao-imprime" id="extra-dica"></p>
+  <div class="folha-wrap retrato" id="folha-wrap"></div>
+</section>
+
 <!-- barra do dono (só com sessão admin do servidor) -->
 <nav id="barra-dono" class="oculto">
   <span>DONO:</span>
@@ -384,14 +550,14 @@ const AREAS = [
   { id:'videoaulas', nome:'22 Videoaulas', emoji:'🎬', capa:'assets/capa-videoaulas.jpg',
     desc:'Monte junto com a gente, em vídeo, os brinquedos mais pedidos pelas crianças.',
     acesso:'premium', tag:'PREMIUM', tagClasse:'tag-premium' },
-  { id:'bonus', nome:'Bônus pra Imprimir', emoji:'🖨️', capa:'assets/capa-bonus.jpg',
-    desc:'30 brinquedos pra imprimir, recortar e montar + 20 jogos imprimíveis pra família toda.',
+  { id:'bonus', nome:'Bônus Premium', emoji:'🎁', capa:'assets/capa-bonus.jpg',
+    desc:'100 Truques de Mágica pra imprimir e surpreender a família inteira.',
     acesso:'premium', tag:'PREMIUM', tagClasse:'tag-premium' },
   { id:'gigantes', nome:'10 Construções Gigantes', emoji:'🏗️', capa:'assets/capa-oficina.jpg',
     desc:'Projetos grandes de papelão pra transformar a sala numa oficina de verdade.',
     acesso:'premium', tag:'PREMIUM', tagClasse:'tag-premium' },
   { id:'oficina', nome:'Kit Oficina + Extras', emoji:'🏆', capa:'assets/capa-extras.jpg',
-    desc:'Certificado de Pequeno Inventor, passaporte de projetos e cartas de desafios criativos.',
+    desc:'Kit Oficina em casa + certificado, passaporte dos 50 brinquedos e 24 cartões de desafios pra imprimir.',
     acesso:'premium', tag:'PREMIUM', tagClasse:'tag-premium' },
   { id:'colecao', nome:'Pacote +200 Brinquedos', emoji:'🚀', capa:'assets/capa-jogos.jpg',
     desc:'Mais de 200 brinquedos ilustrados extras pra montar.',
@@ -400,8 +566,8 @@ const AREAS = [
 
 const OFERTAS = {
   premium:{ titulo:'Desbloqueie o Kit Premium ⭐', checkout:'https://pay.cakto.com.br/ssr4zdi',
-    texto:'Você já tem o Kit Básico — então não paga tudo de novo: desbloqueia o Premium pagando só a diferença. Com o Premium, a diversão dobra e você não precisa pensar em nada, é só seguir junto.',
-    beneficios:['22 videoaulas passo a passo','30 brinquedos pra imprimir e recortar','10 construções gigantes de papelão','20 jogos imprimíveis + Kit Oficina','Certificado, passaporte e desafios'],
+    texto:'Você já tem o Kit Básico — então não paga tudo de novo: desbloqueia o Premium pagando só a diferença. Videoaulas, 100 truques de mágica, construções gigantes, o Kit Oficina e os extras pra imprimir.',
+    beneficios:['22 videoaulas passo a passo','🎩 Bônus 1: 100 Truques de Mágica','🏗️ Bônus 2: 10 Construções Gigantes de papelão','🧰 Bônus 3: Kit Oficina dos Pequenos Inventores','🏆 Extras: certificado, passaporte e 24 desafios'],
     de:27, por:17 },
   extra:{ titulo:'+200 Brinquedos Ilustrados 🚀', checkout:'#checkout-200', capa:CAPA200,
     checkoutDesconto:'https://pay.cakto.com.br/36kb2gt',
@@ -826,7 +992,284 @@ const VIDEOS = [
 ].map((id,i)=>({area:'videoaulas', tipo:'video', titulo:'Videoaula '+(i+1), video:id,
   capa:'https://drive.google.com/thumbnail?id='+id+'&sz=w400',
   link:'https://drive.google.com/file/d/'+id+'/preview'}));
-const CONTEUDOS_BASE = CATALOGO_PDFS.concat(VIDEOS);
+
+/* ================= EXTRAS IMPRIMÍVEIS (originais Pequenos Inventores) ================= */
+const EXTRAS = [
+  { area:'oficina', tipo:'extra', extra:'certificado', titulo:'Certificado Pequeno Inventor',
+    desc:'Pra preencher com o nome da criança, imprimir e pendurar na parede com orgulho.',
+    emoji:'🏆', cor1:'#1d6fe0', cor2:'#22b573', tempo:'A4 paisagem' },
+  { area:'oficina', tipo:'extra', extra:'passaporte', titulo:'Passaporte dos Pequenos Inventores',
+    desc:'Capa com foto ou desenho + grade pra carimbar os 50 brinquedos feitos.',
+    emoji:'🛂', cor1:'#ff7a29', cor2:'#f04438', tempo:'A4 · 2 páginas' },
+  { area:'oficina', tipo:'extra', extra:'desafios', titulo:'Cartões de Desafios Criativos',
+    desc:'24 cartas pra recortar: sorteie uma e construa com o que tem em casa.',
+    emoji:'🃏', cor1:'#7c4dff', cor2:'#ff5d8f', tempo:'24 cartas · A4' },
+  { area:'oficina', tipo:'extra', extra:'oficina', titulo:'Kit Oficina em Casa',
+    desc:'Monte o cantinho do inventor: checklist de materiais, etiquetas pras caixas e regras de segurança.',
+    emoji:'🧰', cor1:'#0e9f6e', cor2:'#1d6fe0', tempo:'A4 · 2 páginas' },
+];
+const CORES_FOLHA = [
+  ['#1d6fe0','#e3edff'],['#ff7a29','#ffe9d9'],['#22b573','#e2f7ec'],['#f04438','#ffe7e4'],
+  ['#7c4dff','#ede7ff'],['#e8a100','#fff3d6'],['#00a8b5','#dcf6f8'],['#ff5d8f','#ffe5ee'],
+];
+const corFolha = i => CORES_FOLHA[i % CORES_FOLHA.length];
+const decos = '<span class="deco" style="top:3cqw;left:4cqw;font-size:4.6cqw;color:#ffc531;transform:rotate(-14deg)">★</span>'
+  + '<span class="deco" style="top:2.6cqw;right:5cqw;font-size:4cqw;color:#ff7a29;transform:rotate(20deg)">⚙</span>'
+  + '<span class="deco" style="bottom:3cqw;left:44%;font-size:3.4cqw;color:#22b573;transform:rotate(10deg)">★</span>';
+
+function folhaCertificado(){
+  return `<div class="pagina paisagem certificado">
+    <div class="cert-moldura"></div>
+    <span class="deco" style="top:4.6cqw;left:5.4cqw;font-size:4.4cqw;color:#ffc531;transform:rotate(-14deg)">★</span>
+    <span class="deco" style="top:4.2cqw;right:6cqw;font-size:4.2cqw;color:#ff7a29;transform:rotate(22deg)">⚙</span>
+    <span class="deco" style="top:12cqw;left:6.4cqw;font-size:3cqw;color:#22b573">★</span>
+    <span class="deco" style="top:13cqw;right:7.4cqw;font-size:3cqw;color:#1d6fe0">★</span>
+    <div class="cert-miolo">
+      <img class="cert-logo" src="${LOGO_NOVA}" alt="Pequenos Inventores">
+      <div class="cert-sub">Certificado oficial</div>
+      <h2 class="cert-titulo">Pequeno <span class="destaque">Inventor</span> 🏆</h2>
+      <p class="cert-texto">Certificamos, com muito orgulho, que</p>
+      <input class="campo-editavel cert-nome" id="cert-nome" type="text" maxlength="42"
+        placeholder="nome da criança" aria-label="Nome da criança">
+      <p class="cert-texto">construiu brinquedos incríveis com as próprias mãos, usando
+        criatividade, paciência e muita imaginação — e agora faz parte oficialmente
+        do clube dos <b>Pequenos Inventores</b>!</p>
+      <div class="cert-rodape">
+        <div class="cert-assinatura"><div class="linha"></div>Assinatura do adulto responsável</div>
+        <div class="cert-assinatura"><div class="linha">
+          <input class="cert-data" id="cert-data" type="text" maxlength="10" aria-label="Data do certificado">
+        </div>Data da conquista</div>
+        <div style="width:30cqw"></div>
+      </div>
+    </div>
+    <div class="cert-selo"><span class="estrela">★</span>PEQUENO<br>INVENTOR<br>APROVADO</div>
+    <img class="cert-capivara" src="${CAPIVARA_NOVA}" alt="Capivara inventora">
+  </div>`;
+}
+
+function folhaPassaporte(){
+  const celulas = Array.from({length:50}, (_,i) => {
+    const [cor, clara] = corFolha(i);
+    return `<div class="pass-celula" style="--cor:${cor};--cor-clara:${clara}">
+      <div class="topo-celula"><span class="numero">${String(i+1).padStart(2,'0')}</span>
+      <span class="carimbo">☆</span></div><div class="nome-brinquedo"></div></div>`;
+  }).join('');
+  return `<div class="pagina retrato">${decos}
+    <div class="folha-topo">
+      <div><h2 class="folha-titulo">Passaporte<br>dos <span class="destaque">Inventores</span> 🛂</h2>
+      <p class="folha-sub">Este passaporte pertence a um inventor de verdade.<br>
+      Cada brinquedo pronto vira um carimbo na próxima página!</p></div>
+      <img class="capivara-folha" src="${CAPIVARA_NOVA}" alt="Capivara inventora">
+    </div>
+    <div class="pass-identidade">
+      <div class="pass-foto"><span class="foto-icone">📸</span>Cole sua foto<br>ou desenhe<br>você aqui!</div>
+      <div class="pass-campos">
+        <div class="pass-campo"><label>Nome do inventor</label>
+          <input class="campo-editavel" type="text" maxlength="34" placeholder="escreva seu nome"></div>
+        <div class="pass-linha2">
+          <div class="pass-campo"><label>Idade</label>
+            <input class="campo-editavel pequeno" type="text" maxlength="10" placeholder="anos"></div>
+          <div class="pass-campo"><label>Cidade</label>
+            <input class="campo-editavel pequeno" type="text" maxlength="24" placeholder="minha cidade"></div>
+        </div>
+        <div class="pass-campo"><label>Comecei a inventar em</label>
+          <input class="campo-editavel pequeno" type="text" maxlength="18" placeholder="data do 1º brinquedo"></div>
+        <div class="pass-campo"><label>Meu superpoder de inventor</label>
+          <input class="campo-editavel pequeno" type="text" maxlength="34" placeholder="ex.: nunca desisto!"></div>
+      </div>
+    </div>
+    <div class="pass-conquistas">
+      <div class="conquista" style="background:linear-gradient(150deg,#e08a3c,#b85c14)">
+        <div class="medalha">🥉</div><b>10 brinquedos</b><small>Inventor Bronze<br>já pegou o jeito!</small></div>
+      <div class="conquista" style="background:linear-gradient(150deg,#8fa5bf,#5f7a99)">
+        <div class="medalha">🥈</div><b>25 brinquedos</b><small>Inventor Prata<br>metade do caminho!</small></div>
+      <div class="conquista" style="background:linear-gradient(150deg,#ffc531,#ff7a29)">
+        <div class="medalha">🥇</div><b>50 brinquedos</b><small>Inventor Ouro<br>passaporte completo!</small></div>
+    </div>
+    <div class="pass-instrucao">⭐ <b>Como usar:</b> terminou um brinquedo? Vire a página, pinte a estrela
+      do próximo número (ou cole um adesivo) e escreva o nome do brinquedo na linha.
+      Quando completar 10, 25 e 50, comemore com a família — e imprima o
+      <b>Certificado Pequeno Inventor</b> aqui do app! 🏆</div>
+    <div style="text-align:center;margin-top:2.6cqw">
+      <img src="${LOGO_NOVA}" alt="Pequenos Inventores" style="height:8.5cqw;object-fit:contain;margin:0 auto">
+    </div>
+  </div>
+  <div class="pagina retrato">${decos}
+    <div class="folha-topo" style="margin-bottom:2.4cqw">
+      <div><h2 class="folha-titulo" style="font-size:4.4cqw">Meus <span class="destaque">50 brinquedos</span> ⭐</h2>
+      <p class="folha-sub">Pinte a estrela de cada brinquedo pronto e escreva o nome dele.</p></div>
+      <img class="capivara-folha" src="${CAPIVARA_NOVA}" alt="" style="width:10.5cqw">
+    </div>
+    <div class="pass-grade">${celulas}</div>
+    <p style="text-align:center;margin-top:3.2cqw;font-weight:900;color:#8a6d3b;font-size:2.9cqw">
+      ★ Completou os 50? Você é um Inventor Ouro! ★</p>
+  </div>`;
+}
+
+const DESAFIOS = [
+  ['Ponte que aguenta livro','Construa uma ponte de palitos ou papel dobrado entre dois livros. Ela precisa segurar um livro deitado por 10 segundos sem cair!','25 min','Médio',''],
+  ['Torre mais alta que o joelho','Empilhe copos, caixas ou potes até a torre passar da altura do seu joelho — sem encostar na parede. Quantos andares você consegue?','15 min','Fácil',''],
+  ['Barco que não afunda','Monte um barquinho com bandeja de isopor, pote ou papel-alumínio e teste numa bacia. Ele precisa flutuar por 1 minuto com 3 tampinhas a bordo.','20 min','Fácil',''],
+  ['Catapulta de colher','Prenda uma colher num pregador ou elástico e lance bolinhas de papel num pote-alvo. Nunca mire em pessoas nem em animais!','20 min','Médio','👨‍👩‍👧 com adulto'],
+  ['Labirinto da caixa de sapato','Cole rolinhos e tiras de papelão dentro de uma caixa e guie uma bolinha do começo até a saída só inclinando a caixa.','30 min','Médio',''],
+  ['Telefone de barbante','Dois copos e um barbante bem esticado viram um telefone secreto. Fale baixinho de um cômodo pro outro: a voz chega?','15 min','Fácil',''],
+  ['Paraquedas do boneco','Amarre uma sacolinha ou guardanapo grande num boneco leve e solte de uma cadeira. Ele precisa descer devagarinho, sem tombar.','20 min','Fácil',''],
+  ['Carro movido a balão','Cole um balão num carrinho de caixa com rodinhas de tampinha. Encha, solte e marque no chão até onde ele foi. Dá pra ir mais longe?','30 min','Desafio','👨‍👩‍👧 com adulto'],
+  ['Ponte de uma folha só','Usando uma única folha de papel dobrada do seu jeito, faça uma ponte que segure 5 moedas entre dois copos. Dobrar é o segredo!','15 min','Desafio',''],
+  ['Castelo de copos','Construa um castelo com pelo menos 2 torres usando só copos plásticos. Depois desenhe a bandeira do seu reino e coloque no topo.','15 min','Fácil',''],
+  ['Robô de caixa','Transforme uma caixa num robô com braços de rolo de papel, olhos de tampinha e botões desenhados. Dê um nome e um superpoder pra ele!','30 min','Fácil',''],
+  ['Orquestra de garrafas','Coloque quantidades diferentes de água em garrafas de vidro ou potes e toque com uma colher. Descubra qual faz o som mais grave.','15 min','Fácil','👨‍👩‍👧 com adulto'],
+  ['Alvo de argolas','Faça argolas de papelão e um alvo com garrafa ou rolo de papel. De 5 arremessos, quantos você acerta? Afaste o alvo e tente de novo!','20 min','Fácil',''],
+  ['Elevador de barbante','Uma caixinha amarrada num barbante que passa por cima de uma cadeira vira elevador. Suba um brinquedo leve até o “andar” de cima.','25 min','Médio',''],
+  ['Casinha do bichinho','Construa uma casinha de caixa pra um bichinho de pelúcia, com porta, janela e telhado. Ele precisa caber dentro sem apertar!','30 min','Fácil',''],
+  ['Pista da bolinha','Monte uma pista inclinada com rolos de papel cortados ao meio e faça a bolinha descer fazendo pelo menos 2 curvas sem cair.','30 min','Desafio',''],
+  ['Moinho de vento','Recorte e dobre um quadrado de papel, prenda com alfinete num palito e sopre. Ajuste até girar bem rápido!','20 min','Médio','👨‍👩‍👧 com adulto'],
+  ['Binóculo explorador','Junte dois rolos de papel, decore do seu jeito e saia explorando a casa: ache 5 coisas redondas, 3 azuis e 1 que faz barulho.','15 min','Fácil',''],
+  ['Escorregador gigante','Com papelão e livros, monte um escorregador comprido pra bolinha. Meça com passos: qual foi a maior distância que ela rolou?','25 min','Médio',''],
+  ['Cidade em miniatura','Use caixinhas e potes pra montar uma cidade com rua de fita crepe no chão. Não esqueça a praça, a ponte e a garagem dos carrinhos!','40 min','Médio',''],
+  ['Relógio de areia','Dois potinhos transparentes unidos pela tampa, com areia ou açúcar dentro. Vire e conte: quanto tempo leva pra esvaziar?','25 min','Desafio','👨‍👩‍👧 com adulto'],
+  ['Ponte levadiça','Faça uma ponte de papelão que levanta com barbante pra deixar um barquinho de papel passar por baixo. Abra e feche 3 vezes!','35 min','Desafio',''],
+  ['Máquina de abraço','Invente uma “máquina” de caixa e papelão que entrega um cartão ou desenho pra alguém da família quando você puxa uma cordinha.','30 min','Médio',''],
+  ['Desafio do inventor maluco','Sorteie 3 materiais da caixa de tesouros de olhos fechados e invente um brinquedo usando os 3. Vale tudo — só não vale desistir!','30 min','Desafio',''],
+];
+function folhaDesafios(){
+  const pagina = (inicio, rotulo) => `<div class="pagina retrato">
+    <div class="folha-topo" style="margin-bottom:1.5cqw">
+      <div><h2 class="folha-titulo" style="font-size:4.2cqw">Cartões de <span class="destaque">Desafios</span> 🃏</h2>
+      <p class="folha-sub">Recorte nas linhas pontilhadas ✂ · ${rotulo} · sorteie um cartão e mão na massa!</p></div>
+      <img class="capivara-folha" src="${CAPIVARA_NOVA}" alt="" style="width:9.5cqw">
+    </div>
+    <div class="grade-desafios">${DESAFIOS.slice(inicio, inicio+8).map((d,i) => {
+      const n = inicio + i, [cor, clara] = corFolha(n);
+      return `<div class="carta-desafio" style="--cor:${cor};--cor-clara:${clara}">
+        <span class="tesoura">✂</span>
+        <div class="carta-cabeca"><span class="carta-numero">${n+1}</span><b>${d[0]}</b></div>
+        <div class="carta-corpo"><p>${d[1]}</p>
+          <div class="carta-meta"><span>⏱️ ${d[2]}</span><span>⭐ ${d[3]}</span>${d[4]?`<span>${d[4]}</span>`:''}</div>
+        </div></div>`;
+    }).join('')}</div>
+  </div>`;
+  return pagina(0,'cartões 1 a 8') + pagina(8,'cartões 9 a 16') + pagina(16,'cartões 17 a 24');
+}
+
+function folhaOficina(){
+  const materiais = [
+    'Caixas e papelão','Rolos de papel','Tampinhas de garrafa','Palitos de sorvete',
+    'Cola branca','Tesoura sem ponta','Fita crepe','Barbante ou lã',
+    'Copos plásticos','Garrafas PET limpas','Papéis coloridos','Canetinhas e lápis',
+    'Régua','Pregadores de roupa','Elásticos','Bolinhas de papel ou alumínio',
+  ];
+  const etiquetas = [
+    ['📦','Papelão e caixas','pra estruturas e casinhas'],['🧴','Garrafas e potes','lavados e sem rótulo'],
+    ['🟠','Tampinhas','rodinhas, olhos e botões'],['🥢','Palitos e rolinhos','pra montar e reforçar'],
+    ['✂️','Cola, fita e tesoura','as ferramentas do inventor'],['🎨','Papéis e cores','pra decorar tudo'],
+    ['💎','Caixa de tesouros','o que pode virar brinquedo'],['🏆','Projetos prontos','suas obras de arte'],
+  ];
+  const regras = [
+    ['👨‍👩‍👧','<b>Adulto por perto</b> sempre que usar tesoura, estilete ou cola quente. Corte e cola quente são trabalho de adulto.'],
+    ['✂️','Use <b>tesoura sem ponta</b> e corte longe dos dedos, devagar. Terminou? Tesoura fechada na caixa.'],
+    ['🧼','<b>Lave garrafas e potes</b> antes de brincar e deixe secar. Nada de embalagem de produto de limpeza!'],
+    ['🔌','Brinquedo inventado <b>nunca vai na tomada</b> nem perto de água com eletricidade.'],
+    ['🧸','Peças bem pequenas ficam <b>longe de bebês e pets</b>, que podem engolir.'],
+    ['🧹','Terminou de inventar? <b>Guarde tudo nas caixas</b> com as etiquetas — oficina arrumada, ideia nova amanhã!'],
+  ];
+  return `<div class="pagina retrato">${decos}
+    <div class="folha-topo">
+      <div><h2 class="folha-titulo">Kit <span class="destaque">Oficina</span> em Casa 🧰</h2>
+      <p class="folha-sub">Um cantinho só seu pra inventar, montar e testar brinquedos
+      com material que já tem em casa.</p></div>
+      <img class="capivara-folha" src="${CAPIVARA_NOVA}" alt="Capivara inventora">
+    </div>
+    <div class="ofi-passos">
+      <div class="ofi-passo" style="background:linear-gradient(150deg,#1d6fe0,#1557b8)">
+        <div class="icone">🪑</div><b>1. Escolha o cantinho</b>
+        <p>Uma mesinha ou um canto da mesa, com boa luz e espaço pra espalhar as peças sem pressa.</p></div>
+      <div class="ofi-passo" style="background:linear-gradient(150deg,#ff7a29,#e05a00)">
+        <div class="icone">🗞️</div><b>2. Proteja a mesa</b>
+        <p>Forre com jornal, papelão grande ou uma toalha velha. Assim pode colar e pintar sem medo!</p></div>
+      <div class="ofi-passo" style="background:linear-gradient(150deg,#22b573,#128a57)">
+        <div class="icone">💎</div><b>3. Caixa de tesouros</b>
+        <p>Uma caixa grande pra guardar tudo que “pode virar brinquedo”: tampinhas, rolos, caixinhas…</p></div>
+    </div>
+    <h3 class="ofi-secao">✅ Checklist de materiais básicos</h3>
+    <p class="folha-sub" style="margin:-1.4cqw 0 2.6cqw">Marque o que já tem em casa. Não precisa comprar tudo de uma vez:
+    a oficina cresce a cada brinquedo!</p>
+    <div class="ofi-checklist">${materiais.map((m,i) => {
+      const [cor] = corFolha(i);
+      return `<div class="ofi-item" style="--cor:${cor}"><span class="caixinha"></span>${m}</div>`;
+    }).join('')}</div>
+    <div class="ofi-dica">💡 <b>Segredo de inventor:</b> antes de jogar uma embalagem fora, pergunte
+      “o que isso pode virar?”. Caixa vira castelo, rolo vira binóculo e tampinha vira rodinha.
+      Lave, seque e guarde na caixa de tesouros!</div>
+  </div>
+  <div class="pagina retrato">${decos}
+    <h3 class="ofi-secao" style="margin-top:0">🏷️ Etiquetas pras suas caixas</h3>
+    <p class="folha-sub" style="margin:-1.2cqw 0 3cqw">Recorte nas linhas pontilhadas ✂ e cole nas caixas e potes da oficina.
+    Assim cada material tem seu lugar — e você acha tudo rapidinho!</p>
+    <div class="grade-etiquetas">${etiquetas.map((e,i) => {
+      const [cor, clara] = corFolha(i);
+      return `<div class="etiqueta" style="--cor:${cor};--cor-clara:${clara}">
+        <span class="tesoura">✂</span><span class="icone">${e[0]}</span>
+        <span><b>${e[1]}</b><small>${e[2]}</small></span></div>`;
+    }).join('')}</div>
+    <h3 class="ofi-secao">🛡️ Regras de segurança do inventor</h3>
+    <div class="ofi-regras">${regras.map(r =>
+      `<div class="ofi-regra"><span class="icone">${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>
+    <h3 class="ofi-secao">🔁 O jeito inventor de trabalhar</h3>
+    <div class="ofi-rotina">
+      <div class="ofi-etapa" style="background:linear-gradient(150deg,#1d6fe0,#1557b8)">
+        <div class="icone">💭</div><b>Planejar</b><small>desenhe a ideia antes</small></div>
+      <div class="ofi-etapa" style="background:linear-gradient(150deg,#ff7a29,#e05a00)">
+        <div class="icone">🔨</div><b>Montar</b><small>mão na massa!</small></div>
+      <div class="ofi-etapa" style="background:linear-gradient(150deg,#22b573,#128a57)">
+        <div class="icone">🧪</div><b>Testar</b><small>funcionou? quase?</small></div>
+      <div class="ofi-etapa" style="background:linear-gradient(150deg,#7c4dff,#5b2ee5)">
+        <div class="icone">🚀</div><b>Melhorar</b><small>ajuste e tente de novo</small></div>
+    </div>
+    <p style="text-align:center;margin-top:3.6cqw;font-weight:900;color:#8a6d3b;font-size:2.9cqw">
+      ★ Inventor de verdade não desiste: testa, ajusta e comemora! ★</p>
+  </div>`;
+}
+
+const FOLHAS_EXTRA = {
+  certificado:{ titulo:'🏆 Certificado Pequeno Inventor', orientacao:'landscape',
+    dica:'Toque no nome pra escrever o nome da criança e confira a data. Depois toque em “Imprimir / Salvar PDF” e escolha papel A4 deitado (paisagem).',
+    gerar:folhaCertificado },
+  passaporte:{ titulo:'🛂 Passaporte dos Pequenos Inventores', orientacao:'portrait',
+    dica:'Preencha nome, idade e cidade tocando nos campos (ou deixe pra escrever à mão depois de imprimir). Cole uma foto ou desenhe no espaço da capa.',
+    gerar:folhaPassaporte },
+  desafios:{ titulo:'🃏 Cartões de Desafios Criativos', orientacao:'portrait',
+    dica:'Imprima as 3 páginas, recorte os 24 cartões nas linhas pontilhadas e guarde num potinho. Na hora de brincar, sorteie um!',
+    gerar:folhaDesafios },
+  oficina:{ titulo:'🧰 Kit Oficina em Casa', orientacao:'portrait',
+    dica:'Imprima, marque no checklist o que já tem em casa e recorte as etiquetas pra colar nas caixas da oficina.',
+    gerar:folhaOficina },
+};
+function abrirExtra(id){
+  const folha = FOLHAS_EXTRA[id];
+  if(!folha) return;
+  $('#extra-titulo').textContent = folha.titulo;
+  $('#extra-dica').textContent = folha.dica;
+  const wrap = $('#folha-wrap');
+  wrap.className = 'folha-wrap ' + (folha.orientacao === 'landscape' ? 'paisagem' : 'retrato');
+  wrap.innerHTML = folha.gerar();
+  $('#regra-pagina').textContent = '@page{size:A4 ' + folha.orientacao + ';margin:10mm}';
+  if(id === 'certificado'){
+    const campoData = $('#cert-data');
+    if(campoData){ const h=new Date(); campoData.value = String(h.getDate()).padStart(2,'0')+'/'+String(h.getMonth()+1).padStart(2,'0')+'/'+h.getFullYear(); }
+  }
+  $('#tela-extra').classList.remove('oculto');
+  $('#tela-extra').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function fecharExtra(){
+  $('#tela-extra').classList.add('oculto');
+  document.body.style.overflow = '';
+}
+document.getElementById('btn-fechar-extra').addEventListener('click', fecharExtra);
+document.getElementById('btn-imprimir-extra').addEventListener('click', () => window.print());
+
+const CONTEUDOS_BASE = CATALOGO_PDFS.concat(VIDEOS, EXTRAS);
 
 const PREMIOS = [10,20,30,60,15,40,25,50]; // a roleta sempre para no 60
 const CORES   = ['#1d6fe0','#ff7a29','#22b573','#7c4dff','#ff5d8f','#ffc531','#00a8b5','#f04438'];
@@ -851,6 +1294,10 @@ if(new URLSearchParams(location.search).get('plano') === 'premium'){
 // Quem comprou o Pacote +200 entra por  .../?pacote=200
 if(new URLSearchParams(location.search).get('pacote') === '200') localStorage.setItem('pi_pacote','200');
 const temPacote = () => localStorage.getItem('pi_pacote') === '200';
+// Extras imprimíveis entram também pra quem já tinha o catálogo salvo no aparelho
+EXTRAS.forEach(ex => {
+  if(!estado.conteudos.some(c => c.extra === ex.extra)) estado.conteudos.push({...ex});
+});
 const salvar = () => {
   localStorage.setItem('pi_conteudos_v5', JSON.stringify(estado.conteudos));
   localStorage.setItem('pi_cupom200', JSON.stringify(estado.cupom));
@@ -967,13 +1414,16 @@ function renderAreas(){
   $('#grade-areas').innerHTML = AREAS.map(area => {
     const liberada = temAcesso(area);
     const qtd = estado.conteudos.filter(c=>c.area===area.id).length;
+    const rotuloQtd = area.id==='bonus' ? '🎩 Bônus 1'
+      : area.id==='gigantes' && qtd===0 ? '10 projetos'
+      : qtd + ' ' + (qtd===1?'item':'itens');
     return `<button class="area ${liberada?'':'bloqueada'}" data-area="${area.id}">
       <div class="capa"><img src="${area.id==='colecao'?CAPA200:area.capa}" style="${area.id==='colecao'?'object-fit:contain;background:#fff4d6;filter:none':''}" alt="">
         <span class="tag ${liberada?'tag-liberado':area.tagClasse}">${liberada?'✓ LIBERADO':area.tag}</span>
         ${liberada?'':'<div class="cadeado">🔒</div>'}
       </div>
       <div class="corpo"><h3>${area.emoji} ${area.nome}</h3><p>${area.desc}</p>
-        <div class="meta"><span class="qtd">${qtd} ${qtd===1?'item':'itens'}</span>
+        <div class="meta"><span class="qtd">${rotuloQtd}</span>
         <span class="acao">${liberada?'Abrir →':'🔓 Desbloquear'}</span></div>
       </div></button>`;
   }).join('');
@@ -996,8 +1446,27 @@ function renderConteudos(termo){
   const t = (termo||'').trim().toLowerCase();
   const itens = estado.conteudos.filter(c=>c.area===areaAberta.id &&
     (!t || c.titulo.toLowerCase().includes(t)));
+  if(!itens.length && !t && areaAberta.id==='bonus'){
+    $('#lista-conteudos').innerHTML = `
+      <div class="info-bonus"><div class="mini" style="background:#ede7ff">🎩</div>
+        <div><b>100 Truques de Mágica</b>
+        <p>Truques simples, com material de casa, pra criança surpreender a família inteira.</p>
+        <span class="selo-preparo">📦 Arquivo sendo preparado pra entrar aqui</span></div></div>
+      <div class="vazio">Esse PDF faz parte do seu Kit Premium ⭐<br>
+        Assim que o arquivo entrar no app, ele aparece aqui neste módulo — sem você precisar fazer nada.</div>`;
+    return;
+  }
+  if(!itens.length && !t && areaAberta.id==='gigantes'){
+    $('#lista-conteudos').innerHTML = '<div class="vazio">🏗️ Os projetos das <b>10 Construções Gigantes</b> estão sendo preparados e entram aqui no seu Premium.<br>Enquanto isso, que tal montar um brinquedo ilustrado ou uma videoaula? 🧩</div>';
+    return;
+  }
   $('#lista-conteudos').innerHTML = itens.length
-    ? '<div class="grade-conteudos">' + itens.map(c => `
+    ? '<div class="grade-conteudos">' + itens.map(c => c.tipo==='extra' ? `
+      <button class="card-extra" data-extra="${esc(c.extra)}" style="--cor1:${esc(c.cor1)};--cor2:${esc(c.cor2)}">
+        <span class="extra-emoji">${esc(c.emoji)}</span><b>${esc(c.titulo)}</b>
+        <small>${esc(c.desc)}</small>
+        <span class="extra-acao">🖨️ Abrir e imprimir${c.tempo?' · '+esc(c.tempo):''}</span>
+      </button>` : `
       <a class="card-conteudo" ${c.video?`data-video="${esc(c.video)}" data-titulo="${esc(c.titulo)}"`:''} href="${esc(c.link||'#')}" ${c.link&&c.link!=='#'?'target="_blank" rel="noopener"':''}>
         <div class="capa-c">${c.capa?`<img src="${esc(c.capa)}" alt="" loading="lazy">`:''}
           <span class="check">✓</span>
@@ -1010,6 +1479,8 @@ function renderConteudos(termo){
     : '<div class="vazio">' + (t ? 'Nada encontrado aqui 🔍<br>Tenta outro nome de brinquedo.' : 'Ainda não tem conteúdo nesta área 🧩') + '</div>';
 }
 $('#lista-conteudos').addEventListener('click', e => {
+  const extra = e.target.closest('[data-extra]');
+  if(extra){ abrirExtra(extra.dataset.extra); return; }
   const card = e.target.closest('[data-video]');
   if(!card) return;
   e.preventDefault();
@@ -1113,9 +1584,9 @@ function renderAdmin(){
   $('#lista-admin').innerHTML = estado.conteudos.length ? estado.conteudos.map((c,i)=>{
     const area = AREAS.find(a=>a.id===c.area);
     return `<div class="item">
-      <div class="mini ${c.tipo==='video'?'mini-video':'mini-pdf'}">${c.tipo==='video'?'🎬':'📄'}</div>
+      <div class="mini ${c.tipo==='video'?'mini-video':'mini-pdf'}">${c.tipo==='video'?'🎬':c.tipo==='extra'?'🖨️':'📄'}</div>
       <div class="info"><b>${esc(c.titulo)}</b><small>${area?area.nome:c.area}${c.arquivo?' · 📎 '+esc(c.arquivo):''}</small></div>
-      <button class="excluir" data-excluir="${i}" title="Excluir">🗑️</button>
+      ${c.tipo==='extra' ? '<span class="selo-preparo" style="margin:0">fixo do app</span>' : `<button class="excluir" data-excluir="${i}" title="Excluir">🗑️</button>`}
     </div>`;
   }).join('') : '<div class="vazio">Nenhum conteúdo cadastrado.</div>';
   document.querySelectorAll('[data-excluir]').forEach(b => b.addEventListener('click', () => {

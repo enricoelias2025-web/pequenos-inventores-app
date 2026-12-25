@@ -600,7 +600,7 @@
     },
     {
       "id": "videoaulas",
-      "title": "20 Videoaulas",
+      "title": "22 Videoaulas",
       "emoji": "🎬",
       "access": "premium",
       "cover": "assets/capa-videoaulas.jpg",
@@ -609,11 +609,29 @@
     },
     {
       "id": "bonus",
-      "title": "Bônus pra Imprimir",
-      "emoji": "🖨️",
+      "title": "Bônus Premium",
+      "emoji": "🎁",
       "access": "premium",
       "cover": "assets/capa-bonus.jpg",
-      "description": "Brinquedos pra imprimir, recortar e montar + jogos imprimíveis.",
+      "description": "Bônus 1 do Premium: 100 Truques de Mágica pra imprimir e surpreender a família. Arquivo entra neste módulo.",
+      "contents": []
+    },
+    {
+      "id": "gigantes",
+      "title": "10 Construções Gigantes",
+      "emoji": "🏗️",
+      "access": "premium",
+      "cover": "assets/capa-oficina.jpg",
+      "description": "Bônus 2 do Premium: projetos grandes de papelão pra transformar a sala numa oficina de verdade.",
+      "contents": []
+    },
+    {
+      "id": "oficina",
+      "title": "Kit Oficina + Extras",
+      "emoji": "🏆",
+      "access": "premium",
+      "cover": "assets/capa-extras.jpg",
+      "description": "Bônus 3 do Premium: Kit Oficina dos Pequenos Inventores + extras (certificado, passaporte dos 50 brinquedos e 24 cartões de desafios pra imprimir, originais dentro do app).",
       "contents": []
     }
   ]
