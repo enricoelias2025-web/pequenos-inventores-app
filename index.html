@@ -212,8 +212,8 @@ img{display:block}
     <div class="banner-roleta" id="banner-roleta" role="button" tabindex="0">
       <div class="icone">🎡</div>
       <div>
-        <h3>Gire a roleta e ganhe desconto!</h3>
-        <p>Até 50% OFF pra desbloquear as áreas Premium.</p>
+        <h3>Gire a roleta: Pacote +200 Brinquedos</h3>
+        <p>60% OFF: de R$ 92,50 por R$ 37.</p>
       </div>
       <div class="seta">›</div>
     </div>
@@ -303,7 +303,7 @@ img{display:block}
   <div class="modal">
     <button class="fechar" data-fechar>✕</button>
     <h2>🎡 Roleta do Inventor</h2>
-    <p>Gire e ganhe um cupom de desconto pra desbloquear as áreas Premium!</p>
+    <p>Gire e libere o desconto do Pacote +200 Brinquedos!</p>
     <div class="roleta-wrap">
       <div class="ponteiro">🔻</div>
       <div id="roda"><div class="centro">🧩</div></div>
@@ -345,8 +345,8 @@ const AREAS = [
   { id:'oficina', nome:'Kit Oficina + Extras', emoji:'🏆', capa:'assets/capa-extras.jpg',
     desc:'Certificado de Pequeno Inventor, passaporte de projetos e cartas de desafios criativos.',
     acesso:'premium', tag:'PREMIUM', tagClasse:'tag-premium' },
-  { id:'colecao', nome:'Coleção Completa +100', emoji:'🚀', capa:'assets/capa-jogos.jpg',
-    desc:'Mais de 100 projetos extras pra nunca ficar sem ideia nas férias. Área especial.',
+  { id:'colecao', nome:'Pacote +200 Brinquedos', emoji:'🚀', capa:'assets/capa-jogos.jpg',
+    desc:'Mais de 200 brinquedos ilustrados extras pra montar.',
     acesso:'extra', tag:'ESPECIAL', tagClasse:'tag-extra' },
 ];
 
@@ -355,10 +355,10 @@ const OFERTAS = {
     texto:'Você já tem os 50 projetos. Com o Premium, a diversão dobra — e você não precisa pensar em nada, é só seguir junto.',
     beneficios:['22 videoaulas passo a passo','30 brinquedos pra imprimir e recortar','10 construções gigantes de papelão','20 jogos imprimíveis + Kit Oficina','Certificado, passaporte e desafios'],
     de:47, por:27 },
-  extra:{ titulo:'Coleção Completa +100 🚀', checkout:'#checkout-colecao',
-    texto:'Pra quem já montou tudo e quer mais: são mais de 100 projetos novos, com atualizações nas férias.',
-    beneficios:['+100 projetos em PDF ilustrados','Novos projetos toda temporada','Desafios semanais pra família'],
-    de:37, por:19.90 },
+  extra:{ titulo:'Pacote +200 Brinquedos 🚀', checkout:'#checkout-200', checkoutDesconto:'https://pay.cakto.com.br/36kb2gt',
+    texto:'Mais de 200 brinquedos ilustrados pra montar, além dos que você já tem.',
+    beneficios:['+200 brinquedos ilustrados em PDF','Passo a passo pra montar em casa','Pagamento único, sem mensalidade'],
+    de:92.50, por:92.50 },
 };
 
 /* Catálogo real: 49 PDFs Pequenos Inventores (Drive 'MEUS PDFS AQUI').
@@ -789,10 +789,10 @@ const EXEMPLOS = CATALOGO_PDFS.concat(VIDEOS, [
   {area:'bonus',tipo:'pdf',titulo:'Bônus pra imprimir chegando em breve 🖨️',link:'#'},
   {area:'gigantes',tipo:'pdf',titulo:'Forte de papelão gigante',idade:'6 a 12 anos',tempo:'2 horas',link:'#'},
   {area:'oficina',tipo:'pdf',titulo:'Certificado de Pequeno Inventor',idade:'todas',tempo:'—',link:'#'},
-  {area:'colecao',tipo:'pdf',titulo:'Robô de caixa de sapato',idade:'6 a 10 anos',tempo:'45 min',link:'#'},
+  {area:'colecao',tipo:'pdf',titulo:'Brinquedos chegando em breve 🧩',link:'#'},
 ]);
 
-const PREMIOS = [10,20,30,40,50,15,25,35];
+const PREMIOS = Array(8).fill(60); // desconto certo: R$ 92,50 vira R$ 37
 const CORES   = ['#1d6fe0','#ff7a29','#22b573','#7c4dff','#ff5d8f','#ffc531','#00a8b5','#f04438'];
 
 /* ================= ESTADO ================= */
@@ -800,8 +800,8 @@ const $ = s => document.querySelector(s);
 let estado = {
   email: localStorage.getItem('pi_email') || '',
   modo: localStorage.getItem('pi_plano') === 'premium' ? 'premium' : 'basico',
-  cupom: JSON.parse(localStorage.getItem('pi_cupom') || 'null'),
-  conteudos: JSON.parse(localStorage.getItem('pi_conteudos_v3') || 'null') || structuredClone(EXEMPLOS),
+  cupom: JSON.parse(localStorage.getItem('pi_cupom200') || 'null'),
+  conteudos: JSON.parse(localStorage.getItem('pi_conteudos_v4') || 'null') || structuredClone(EXEMPLOS),
   ofertaAtual: null,
   girando: false,
   rotacao: 0,
@@ -811,9 +811,12 @@ if(new URLSearchParams(location.search).get('plano') === 'premium'){
   estado.modo = 'premium';
   localStorage.setItem('pi_plano','premium');
 }
+// Quem comprou o Pacote +200 entra por  .../?pacote=200
+if(new URLSearchParams(location.search).get('pacote') === '200') localStorage.setItem('pi_pacote','200');
+const temPacote = () => localStorage.getItem('pi_pacote') === '200';
 const salvar = () => {
-  localStorage.setItem('pi_conteudos_v3', JSON.stringify(estado.conteudos));
-  localStorage.setItem('pi_cupom', JSON.stringify(estado.cupom));
+  localStorage.setItem('pi_conteudos_v4', JSON.stringify(estado.conteudos));
+  localStorage.setItem('pi_cupom200', JSON.stringify(estado.cupom));
 };
 const reais = v => 'R$ ' + v.toFixed(2).replace('.', ',');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -825,7 +828,7 @@ function toast(msg){
 const temAcesso = area =>
   area.acesso === 'basico' ||
   (area.acesso === 'premium' && estado.modo !== 'basico') ||
-  (area.acesso === 'extra' && estado.modo === 'admin');
+  (area.acesso === 'extra' && (estado.modo === 'admin' || temPacote()));
 
 /* ================= LOGIN ================= */
 $('#form-login').addEventListener('submit', e => {
@@ -856,7 +859,7 @@ function entrar(){
 }
 $('#btn-sair').addEventListener('click', () => {
   localStorage.removeItem('pi_email'); estado.email='';
-  localStorage.removeItem('pi_plano'); estado.modo='basico';
+  localStorage.removeItem('pi_plano'); localStorage.removeItem('pi_pacote'); estado.modo='basico';
   $('#selo-plano').textContent='Kit Básico'; $('#selo-plano').classList.remove('premium');
   $('#barra-demo').classList.add('oculto');
   $('#tela-app').classList.add('oculto');
@@ -964,7 +967,9 @@ function abrirUpsell(area){
   $('#upsell-titulo').textContent = oferta.titulo;
   $('#upsell-texto').textContent = oferta.texto;
   $('#upsell-beneficios').innerHTML = oferta.beneficios.map(b=>`<li>${b}</li>`).join('');
-  const cupom = estado.cupom;
+  const cupom = area.acesso==='extra' ? estado.cupom : null;
+  $('#upsell-roleta').classList.toggle('oculto', area.acesso!=='extra' || !!cupom);
+  $('#upsell-de').classList.toggle('oculto', !cupom && area.acesso==='extra');
   const precoFinal = cupom ? oferta.por * (1 - cupom.desconto/100) : oferta.por;
   $('#upsell-cupom').classList.toggle('oculto', !cupom);
   if(cupom) $('#upsell-cupom').textContent = `🎡 Cupom ${cupom.codigo} aplicado: ${cupom.desconto}% OFF!`;
@@ -974,8 +979,9 @@ function abrirUpsell(area){
     ? `Você economiza ${reais(oferta.de - precoFinal)} · pagamento único, sem mensalidade`
     : 'Pagamento único, sem mensalidade · Pix ou cartão';
   const botao = $('#upsell-botao');
-  botao.href = oferta.checkout + (cupom ? '?cupom=' + cupom.codigo : '');
+  botao.href = cupom ? oferta.checkoutDesconto : oferta.checkout;
   botao.textContent = '🔓 Desbloquear por ' + reais(precoFinal);
+  botao.classList.toggle('oculto', botao.getAttribute('href') === '#checkout-200');
   $('#modal-upsell').classList.remove('oculto');
 }
 $('#upsell-roleta').addEventListener('click', () => {
@@ -1002,11 +1008,12 @@ document.querySelectorAll('.fundo-modal').forEach(m =>
     roda.appendChild(rotulo);
   });
 })();
-function abrirRoleta(){ $('#modal-roleta').classList.remove('oculto'); }
+function abrirRoleta(){ if(estado.cupom) $('#btn-girar').textContent='VER MEU DESCONTO'; $('#modal-roleta').classList.remove('oculto'); }
 $('#banner-roleta').addEventListener('click', abrirRoleta);
 
 $('#btn-girar').addEventListener('click', () => {
   if(estado.girando) return;
+  if(estado.cupom){ $('#modal-roleta').classList.add('oculto'); abrirUpsell(AREAS.find(a=>a.id==='colecao')); return; }
   estado.girando = true;
   const btn = $('#btn-girar');
   btn.disabled = true; btn.textContent = 'Girando… 🍀'; btn.style.opacity = .65;
@@ -1024,13 +1031,13 @@ $('#btn-girar').addEventListener('click', () => {
 
   setTimeout(() => {
     estado.girando = false;
-    btn.disabled = false; btn.style.opacity = 1; btn.textContent = 'GIRAR DE NOVO';
+    btn.disabled = false; btn.style.opacity = 1; btn.textContent = 'VER MEU DESCONTO';
     estado.cupom = { desconto, codigo:'INVENTOR' + desconto };
     salvar();
     $('#resultado-roleta').innerHTML = `
       <div style="font-family:'Baloo 2';font-size:24px;color:var(--verde)">🎉 Você ganhou ${desconto}% OFF!</div>
       <div class="cupom">Cupom: <b>${estado.cupom.codigo}</b></div>
-      <p style="margin:0;font-size:13.5px">Já aplicado nas áreas bloqueadas. É só tocar num cadeado 🔒</p>`;
+      <p style="margin:0;font-size:13.5px">Já aplicado no Pacote +200. Toque no botão abaixo 👇</p>`;
   }, 4750);
 });
 
