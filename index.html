@@ -840,6 +840,12 @@ $('#form-login').addEventListener('submit', e => {
   entrar();
 });
 function entrar(){
+  // LOGINS DE TESTE: apagar antes de começar a vender
+  const TESTE = { 'basico@teste.com':'basico', 'premium@teste.com':'premium' };
+  if(TESTE[estado.email]){
+    estado.modo = TESTE[estado.email];
+    $('#selo-plano').textContent='Kit Básico'; $('#selo-plano').classList.remove('premium');
+  }
   $('#tela-login').classList.add('oculto');
   $('#tela-app').classList.remove('oculto');
   $('#email-logado').textContent = estado.email;
