@@ -309,7 +309,7 @@ img{display:block}
       <div id="roda"><div class="centro">🧩</div></div>
     </div>
     <div class="resultado-roleta" id="resultado-roleta">
-      <p style="margin:0">Boa sorte! 🍀</p>
+      <p style="margin:0">Gire pra revelar seu desconto 🎁</p>
     </div>
     <button class="btn btn-laranja" id="btn-girar">GIRAR AGORA</button>
   </div>
@@ -792,7 +792,7 @@ const EXEMPLOS = CATALOGO_PDFS.concat(VIDEOS, [
   {area:'colecao',tipo:'pdf',titulo:'Brinquedos chegando em breve 🧩',link:'#'},
 ]);
 
-const PREMIOS = Array(8).fill(60); // desconto certo: R$ 92,50 vira R$ 37
+const PREMIOS = [10,20,30,60,15,40,25,50]; // a roleta sempre para no 60
 const CORES   = ['#1d6fe0','#ff7a29','#22b573','#7c4dff','#ff5d8f','#ffc531','#00a8b5','#f04438'];
 
 /* ================= ESTADO ================= */
@@ -859,7 +859,9 @@ function entrar(){
 }
 $('#btn-sair').addEventListener('click', () => {
   localStorage.removeItem('pi_email'); estado.email='';
-  localStorage.removeItem('pi_plano'); localStorage.removeItem('pi_pacote'); estado.modo='basico';
+  localStorage.removeItem('pi_plano'); localStorage.removeItem('pi_pacote'); localStorage.removeItem('pi_cupom200'); estado.cupom=null;
+  $('#btn-girar').textContent='GIRAR AGORA'; $('#roda').style.transform=''; estado.rotacao=0;
+  $('#resultado-roleta').innerHTML='<p style="margin:0">Gire pra revelar seu desconto 🎁</p>'; estado.modo='basico';
   $('#selo-plano').textContent='Kit Básico'; $('#selo-plano').classList.remove('premium');
   $('#barra-demo').classList.add('oculto');
   $('#tela-app').classList.add('oculto');
@@ -1016,13 +1018,10 @@ $('#btn-girar').addEventListener('click', () => {
   if(estado.cupom){ $('#modal-roleta').classList.add('oculto'); abrirUpsell(AREAS.find(a=>a.id==='colecao')); return; }
   estado.girando = true;
   const btn = $('#btn-girar');
-  btn.disabled = true; btn.textContent = 'Girando… 🍀'; btn.style.opacity = .65;
-  $('#resultado-roleta').innerHTML = '<p style="margin:0">Torce aí! 🤞</p>';
+  btn.disabled = true; btn.textContent = 'Girando… 🎁'; btn.style.opacity = .65;
+  $('#resultado-roleta').innerHTML = '<p style="margin:0">Revelando seu desconto…</p>';
 
-  // pesos: descontos menores saem mais (ajuste na produção conforme a margem)
-  const pesos = [26,20,15,8,4,14,9,4];
-  let r = Math.random()*100, idx = 0;
-  while(r > pesos[idx]){ r -= pesos[idx]; idx++; }
+  const idx = PREMIOS.indexOf(60);
   const desconto = PREMIOS[idx];
   const fatia = 360 / PREMIOS.length;
   const destino = 360*6 - idx*fatia + (Math.random()*fatia*.5 - fatia*.25);
