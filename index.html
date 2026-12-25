@@ -355,7 +355,7 @@ document.querySelectorAll('.logo-app').forEach(i => i.src = LOGO_NOVA);
 document.querySelectorAll('[data-capivara]').forEach(i => i.src = CAPIVARA_NOVA);
 const AREAS = [
   { id:'comece', nome:'Comece aqui', emoji:'👋', capa:'assets/covers/000-leia-primeiro.jpg',
-    desc:'Leia primeiro e o Guia Volume 1 pra começar do jeito certo.',
+    desc:'Leia primeiro pra começar do jeito certo.',
     acesso:'basico', tag:'LIBERADO', tagClasse:'tag-liberado' },
   { id:'projetos', nome:'Brinquedos Ilustrados', emoji:'🧩', capa:'assets/covers/075-balanca-de-cabide-e-copinhos.jpg',
     desc:'Todo mês entram brinquedos novos aqui — passo a passo ilustrado, com idade, tempo e parte do adulto.',
@@ -389,7 +389,7 @@ const OFERTAS = {
     de:92.50, por:92.50 },
 };
 
-/* Catálogo real: 49 PDFs Pequenos Inventores (Drive 'MEUS PDFS AQUI').
+/* Catálogo real: 48 PDFs Pequenos Inventores (Drive 'MEUS PDFS AQUI').
    Links abrem no Google Drive — a pasta precisa estar compartilhada como
    'qualquer pessoa com o link' ou o cliente cai na tela de pedir acesso.
    Em produção os PDFs vão pro bucket privado do Supabase (link assinado). */
@@ -401,14 +401,6 @@ const CATALOGO_PDFS = [
   "capa": "assets/covers/000-leia-primeiro.jpg",
   "link": "https://drive.google.com/file/d/1I6X33YsHb-ZH0uyeXfSznbfDRK_cKEwV/view",
   "numero": 0
- },
- {
-  "area": "comece",
-  "tipo": "pdf",
-  "titulo": "Guia de Brinquedos Caseiros — Volume 1",
-  "capa": "assets/covers/guia-volume-1.jpg",
-  "link": "https://drive.google.com/file/d/1Rlxyxp2uQuTkTCrjZFY1sx9rtj68sSs5/view",
-  "numero": null
  },
  {
   "area": "projetos",

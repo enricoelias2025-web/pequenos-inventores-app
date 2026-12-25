@@ -1,6 +1,6 @@
 {
   "generated_from": "Google Drive 'MEUS PDFS AQUI' (parte 1-5), somente PDFs Pequenos Inventores; 22 MP4 'Mundo Pequeno Gênio (6..27)' excluídos (origem não confirmada)",
-  "total_pdfs": 49,
+  "total_pdfs": 48,
   "modules": [
     {
       "id": "comece-aqui",
@@ -8,7 +8,7 @@
       "emoji": "👋",
       "access": "basico",
       "cover": "assets/covers/000-leia-primeiro.jpg",
-      "description": "Leia primeiro e o Guia Volume 1 pra começar do jeito certo.",
+      "description": "Leia primeiro pra começar do jeito certo.",
       "contents": [
         {
           "title": "Leia primeiro: todo mês tem brinquedo novo aqui",
@@ -21,18 +21,6 @@
           "drive_url": "https://drive.google.com/file/d/1I6X33YsHb-ZH0uyeXfSznbfDRK_cKEwV/view",
           "size_bytes": 2582883,
           "parte": 1
-        },
-        {
-          "title": "Guia de Brinquedos Caseiros — Volume 1",
-          "number": null,
-          "kind": "pdf",
-          "cover": "assets/covers/guia-volume-1.jpg",
-          "file": "Guia de Brinquedos Caseiros - Volume 1 Pequenos Inventores.pdf",
-          "area": "comece-aqui",
-          "drive_id": "1Rlxyxp2uQuTkTCrjZFY1sx9rtj68sSs5",
-          "drive_url": "https://drive.google.com/file/d/1Rlxyxp2uQuTkTCrjZFY1sx9rtj68sSs5/view",
-          "size_bytes": 4299720,
-          "parte": 3
         }
       ]
     },
