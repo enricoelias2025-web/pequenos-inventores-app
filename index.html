@@ -22,13 +22,13 @@ input,select{font-family:inherit}
 img{display:block}
 .oculto{display:none!important}
 
-/* ---------- barra demo ---------- */
-#barra-demo{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:90;
+/* ---------- barra do dono ---------- */
+#barra-dono{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:90;
   background:#22304a;color:#fff;border-radius:999px;padding:6px;display:flex;gap:4px;
   box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:12px;max-width:96vw;flex-wrap:wrap;justify-content:center}
-#barra-demo span{padding:7px 8px 7px 12px;font-weight:800;opacity:.7}
-#barra-demo button{background:transparent;color:#fff;font-weight:800;padding:7px 12px;border-radius:999px;font-size:12px}
-#barra-demo button.ativo{background:var(--amarelo);color:#22304a}
+#barra-dono span{padding:7px 8px 7px 12px;font-weight:800;opacity:.7}
+#barra-dono button{background:transparent;color:#fff;font-weight:800;padding:7px 12px;border-radius:999px;font-size:12px}
+#barra-dono button.ativo{background:var(--amarelo);color:#22304a}
 
 /* ---------- login ---------- */
 #tela-login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px 90px;
@@ -57,6 +57,9 @@ img{display:block}
 .btn-verde{background:var(--verde);color:#fff;box-shadow:0 6px 0 #178a57}
 .btn-laranja{background:var(--laranja);color:#fff;box-shadow:0 6px 0 #d95f14}
 .btn-claro{background:#eef4ff;color:var(--azul-esc)}
+.link-dono{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font-weight:700;font-size:12.5px;cursor:pointer;text-decoration:underline}
+.rodape-app{text-align:center;color:var(--muted);font-weight:700;font-size:13px;padding:26px 18px 90px;line-height:1.6}
+.rodape-app a,.login-nota a{color:var(--azul-esc)}
 .login-nota{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:16px;line-height:1.5}
 .erro{color:var(--vermelho);font-weight:800;font-size:13.5px;margin-top:10px;min-height:18px}
 
@@ -207,7 +210,8 @@ img{display:block}
       <button class="btn btn-azul" type="submit">Entrar e brincar →</button>
       <div class="erro" id="erro-login"></div>
     </form>
-    <p class="login-nota">🔒 Acesso liberado automaticamente após a confirmação do pagamento.<br>Não achou seu acesso? Confira a caixa de spam ou fale com o suporte.</p>
+    <p class="login-nota">🔒 Acesso liberado automaticamente após a confirmação do pagamento.<br>Não achou seu acesso? Confira a caixa de spam ou fale com o suporte: <a href="mailto:liviagourmet40@gmail.com">liviagourmet40@gmail.com</a></p>
+    <button class="link-dono" id="btn-acesso-dono" type="button">Acesso do dono</button>
   </div>
 </section>
 
@@ -255,7 +259,7 @@ img{display:block}
   <!-- ADMIN -->
   <div id="visao-admin" class="oculto">
     <button class="voltar" id="btn-voltar-admin">← Voltar pro app</button>
-    <h2 class="secao-titulo">🛠️ Painel do Enrico</h2>
+    <h2 class="secao-titulo">🛠️ Painel do dono</h2>
     <div class="aviso-admin">Painel do dono: o que você adicionar aqui fica salvo <b>neste aparelho</b>, só pra você. O conteúdo oficial que o comprador vê entra pelo catálogo do app.</div>
 
     <div class="admin-card">
@@ -291,6 +295,7 @@ img{display:block}
       <button class="btn btn-claro" id="btn-resetar" type="button">Restaurar catálogo oficial</button>
     </div>
   </div>
+  <footer class="rodape-app">Precisa de ajuda? Fala com a gente: <a href="mailto:liviagourmet40@gmail.com">liviagourmet40@gmail.com</a><br><button class="link-dono" id="btn-acesso-dono-app" type="button">Acesso do dono</button></footer>
 </section>
 
 <!-- ============ MODAIS ============ -->
@@ -338,12 +343,28 @@ img{display:block}
 </div>
 
 
-<!-- barra do dono (só e-mail do dono) -->
-<nav id="barra-demo" class="oculto">
+<div id="modal-dono" class="fundo-modal oculto">
+  <div class="modal">
+    <button class="fechar" data-fechar>✕</button>
+    <h2>🔐 Acesso do dono</h2>
+    <p>Área restrita. Entre com o e-mail e a senha do dono.</p>
+    <form id="form-dono">
+      <div class="campo"><label for="dono-email">E-mail do dono</label>
+        <input id="dono-email" type="email" autocomplete="username" required></div>
+      <div class="campo"><label for="dono-senha">Senha</label>
+        <input id="dono-senha" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-azul" type="submit">Entrar como dono</button>
+      <div class="erro" id="erro-dono"></div>
+    </form>
+  </div>
+</div>
+
+<!-- barra do dono (só com sessão admin do servidor) -->
+<nav id="barra-dono" class="oculto">
   <span>DONO:</span>
   <button data-modo="basico" class="ativo">👩 Visão Básico</button>
   <button data-modo="premium">⭐ Visão Premium</button>
-  <button data-modo="admin">🛠️ Admin</button>
+  <button data-modo="admin">🛠️ Painel</button>
 </nav>
 
 <script>
@@ -865,15 +886,16 @@ function entrar(){
   const nome = estado.email.split('@')[0].split(/[._-]/)[0];
   $('#ola').textContent = 'Olá, ' + nome.charAt(0).toUpperCase() + nome.slice(1) + '! 👋';
   if(estado.modo==='premium'){ $('#selo-plano').textContent='⭐ Kit Premium'; $('#selo-plano').classList.add('premium'); }
-  mostrar('home'); renderAreas(); mostrarDemo();
+  mostrar('home'); renderAreas(); verificarAdmin();
 }
 $('#btn-sair').addEventListener('click', () => {
+  fetch('/api/admin-login',{method:'DELETE',credentials:'same-origin'}).catch(()=>{});
   localStorage.removeItem('pi_email'); estado.email='';
   localStorage.removeItem('pi_plano'); localStorage.removeItem('pi_pacote'); localStorage.removeItem('pi_cupom200'); estado.cupom=null;
   $('#btn-girar').textContent='GIRAR AGORA'; $('#roda').style.transform=''; estado.rotacao=0;
   $('#resultado-roleta').innerHTML='<p style="margin:0">Gire pra revelar seu desconto 🎁</p>'; estado.modo='basico'; estado.dono=false;
   $('#selo-plano').textContent='Kit Básico'; $('#selo-plano').classList.remove('premium');
-  $('#barra-demo').classList.add('oculto');
+  $('#barra-dono').classList.add('oculto');
   $('#tela-app').classList.add('oculto');
   $('#tela-login').classList.remove('oculto');
 });
@@ -888,30 +910,57 @@ function mostrar(visao){
 $('#btn-voltar').addEventListener('click', ()=>{ mostrar('home'); renderAreas(); });
 $('#btn-voltar-admin').addEventListener('click', ()=>{ mostrar('home'); renderAreas(); });
 
-document.querySelectorAll('#barra-demo button').forEach(b => b.addEventListener('click', () => {
+document.querySelectorAll('#barra-dono button').forEach(b => b.addEventListener('click', () => {
   if(!estado.dono) return;
-  document.querySelectorAll('#barra-demo button').forEach(x=>x.classList.remove('ativo'));
+  document.querySelectorAll('#barra-dono button').forEach(x=>x.classList.remove('ativo'));
   b.classList.add('ativo');
   estado.modo = b.dataset.modo;
   const selo = $('#selo-plano');
   if(estado.modo==='premium'){ selo.textContent='⭐ Kit Premium'; selo.classList.add('premium'); }
-  else if(estado.modo==='admin'){ selo.textContent='🛠️ Admin'; selo.classList.add('premium'); }
+  else if(estado.modo==='admin'){ selo.textContent='🛠️ Dono'; selo.classList.add('premium'); }
   else { selo.textContent='Kit Básico'; selo.classList.remove('premium'); }
   if(estado.modo==='admin'){ mostrar('admin'); renderAdmin(); }
   else { mostrar('home'); renderAreas(); }
   toast(estado.modo==='basico' ? '👩 Visão de quem comprou só o Básico (R$10)'
       : estado.modo==='premium' ? '⭐ Visão de quem comprou o Premium (R$27)'
-      : '🛠️ Painel admin: adicione PDFs e videoaulas');
+      : '🛠️ Painel do dono: adicione PDFs e videoaulas');
 }));
 
-/* Barra do dono: só aparece pro e-mail do dono (compara o hash) */
-async function mostrarDemo(){
-  const email = estado.email;
-  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email));
-  const hex = [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
-  estado.dono = hex === 'edfcb017301a6e7b78104b2ad176fe5d0a73398ca028b2c06725050f778a87f6' && estado.email === email;
-  $('#barra-demo').classList.toggle('oculto', !estado.dono);
+/* Admin: só com sessão válida emitida pelo servidor (/api/admin-login).
+   E-mail digitado no login comum nunca libera painel nem troca de plano. */
+async function verificarAdmin(){
+  try{
+    const r = await fetch('/api/admin-login',{credentials:'same-origin'});
+    const d = await r.json().catch(()=>({}));
+    estado.dono = d.admin === true;
+  }catch(e){ estado.dono = false; }
+  $('#barra-dono').classList.toggle('oculto', !estado.dono);
+  if(!estado.dono && estado.modo==='admin'){ estado.modo='basico'; mostrar('home'); renderAreas(); }
 }
+const abrirModalDono = () => { $('#erro-dono').textContent=''; $('#modal-dono').classList.remove('oculto'); };
+$('#btn-acesso-dono').addEventListener('click', abrirModalDono);
+$('#btn-acesso-dono-app').addEventListener('click', abrirModalDono);
+$('#form-dono').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('#dono-email').value.trim().toLowerCase();
+  const password = $('#dono-senha').value;
+  try{
+    const r = await fetch('/api/admin-login',{method:'POST',credentials:'same-origin',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+    const d = await r.json().catch(()=>({}));
+    if(!r.ok || d.ok !== true){
+      $('#erro-dono').textContent = r.status===503
+        ? 'Acesso do dono ainda não configurado no servidor.'
+        : 'E-mail ou senha não conferem.';
+      return;
+    }
+    $('#dono-senha').value='';
+    $('#modal-dono').classList.add('oculto');
+    if(!estado.email){ estado.email=email; localStorage.setItem('pi_email',email); entrar(); }
+    await verificarAdmin();
+    toast('🔐 Acesso do dono liberado');
+  }catch(err){ $('#erro-dono').textContent='Não consegui falar com o servidor. Tenta de novo.'; }
+});
 
 /* ================= ÁREAS ================= */
 function renderAreas(){
