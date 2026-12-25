@@ -256,7 +256,7 @@ img{display:block}
   <div id="visao-admin" class="oculto">
     <button class="voltar" id="btn-voltar-admin">← Voltar pro app</button>
     <h2 class="secao-titulo">🛠️ Painel do Enrico</h2>
-    <div class="aviso-admin">Protótipo: o que você adicionar aqui fica salvo <b>neste navegador</b> (localStorage) pra você testar a mecânica. Na versão de produção, os arquivos vão pra nuvem e o acesso libera sozinho pelo webhook da Cakto.</div>
+    <div class="aviso-admin">Painel do dono: o que você adicionar aqui fica salvo <b>neste aparelho</b>, só pra você. O conteúdo oficial que o comprador vê entra pelo catálogo do app.</div>
 
     <div class="admin-card">
       <h3>➕ Adicionar PDF ou videoaula</h3>
@@ -281,14 +281,14 @@ img{display:block}
 
     <div class="admin-card">
       <h3>📦 Conteúdos cadastrados</h3>
-      <p>Toque em 🗑️ pra remover. Os itens de exemplo também podem ser apagados.</p>
+      <p>Toque em 🗑️ pra remover um item desta lista.</p>
       <div id="lista-admin"></div>
     </div>
 
     <div class="admin-card">
-      <h3>🔁 Restaurar exemplos</h3>
-      <p>Volta o app pro estado inicial de demonstração.</p>
-      <button class="btn btn-claro" id="btn-resetar" type="button">Restaurar dados de exemplo</button>
+      <h3>🔁 Restaurar catálogo</h3>
+      <p>Volta a lista de conteúdos pro catálogo oficial publicado.</p>
+      <button class="btn btn-claro" id="btn-resetar" type="button">Restaurar catálogo oficial</button>
     </div>
   </div>
 </section>
@@ -338,11 +338,11 @@ img{display:block}
 </div>
 
 
-<!-- barra de demonstração -->
+<!-- barra do dono (só e-mail do dono) -->
 <nav id="barra-demo" class="oculto">
-  <span>DEMO:</span>
-  <button data-modo="basico" class="ativo">👩 Mãe · Básico</button>
-  <button data-modo="premium">⭐ Mãe · Premium</button>
+  <span>DONO:</span>
+  <button data-modo="basico" class="ativo">👩 Visão Básico</button>
+  <button data-modo="premium">⭐ Visão Premium</button>
   <button data-modo="admin">🛠️ Admin</button>
 </nav>
 
@@ -805,12 +805,7 @@ const VIDEOS = [
 ].map((id,i)=>({area:'videoaulas', tipo:'video', titulo:'Videoaula '+(i+1), video:id,
   capa:'https://drive.google.com/thumbnail?id='+id+'&sz=w400',
   link:'https://drive.google.com/file/d/'+id+'/preview'}));
-const EXEMPLOS = CATALOGO_PDFS.concat(VIDEOS, [
-  {area:'bonus',tipo:'pdf',titulo:'Bônus pra imprimir chegando em breve 🖨️',link:'#'},
-  {area:'gigantes',tipo:'pdf',titulo:'Forte de papelão gigante',idade:'6 a 12 anos',tempo:'2 horas',link:'#'},
-  {area:'oficina',tipo:'pdf',titulo:'Certificado de Pequeno Inventor',idade:'todas',tempo:'—',link:'#'},
-  {area:'colecao',tipo:'pdf',titulo:'Brinquedos chegando em breve 🧩',link:'#'},
-]);
+const CONTEUDOS_BASE = CATALOGO_PDFS.concat(VIDEOS);
 
 const PREMIOS = [10,20,30,60,15,40,25,50]; // a roleta sempre para no 60
 const CORES   = ['#1d6fe0','#ff7a29','#22b573','#7c4dff','#ff5d8f','#ffc531','#00a8b5','#f04438'];
@@ -821,8 +816,9 @@ let estado = {
   email: localStorage.getItem('pi_email') || '',
   modo: localStorage.getItem('pi_plano') === 'premium' ? 'premium' : 'basico',
   cupom: JSON.parse(localStorage.getItem('pi_cupom200') || 'null'),
-  conteudos: JSON.parse(localStorage.getItem('pi_conteudos_v4') || 'null') || structuredClone(EXEMPLOS),
+  conteudos: JSON.parse(localStorage.getItem('pi_conteudos_v5') || 'null') || structuredClone(CONTEUDOS_BASE),
   ofertaAtual: null,
+  dono: false,
   girando: false,
   rotacao: 0,
 };
@@ -835,7 +831,7 @@ if(new URLSearchParams(location.search).get('plano') === 'premium'){
 if(new URLSearchParams(location.search).get('pacote') === '200') localStorage.setItem('pi_pacote','200');
 const temPacote = () => localStorage.getItem('pi_pacote') === '200';
 const salvar = () => {
-  localStorage.setItem('pi_conteudos_v4', JSON.stringify(estado.conteudos));
+  localStorage.setItem('pi_conteudos_v5', JSON.stringify(estado.conteudos));
   localStorage.setItem('pi_cupom200', JSON.stringify(estado.cupom));
 };
 const reais = v => 'R$ ' + v.toFixed(2).replace('.', ',');
@@ -863,12 +859,6 @@ $('#form-login').addEventListener('submit', e => {
   entrar();
 });
 function entrar(){
-  // LOGINS DE TESTE: apagar antes de começar a vender
-  const TESTE = { 'basico@teste.com':'basico', 'premium@teste.com':'premium' };
-  if(TESTE[estado.email]){
-    estado.modo = TESTE[estado.email];
-    $('#selo-plano').textContent='Kit Básico'; $('#selo-plano').classList.remove('premium');
-  }
   $('#tela-login').classList.add('oculto');
   $('#tela-app').classList.remove('oculto');
   $('#email-logado').textContent = estado.email;
@@ -881,7 +871,7 @@ $('#btn-sair').addEventListener('click', () => {
   localStorage.removeItem('pi_email'); estado.email='';
   localStorage.removeItem('pi_plano'); localStorage.removeItem('pi_pacote'); localStorage.removeItem('pi_cupom200'); estado.cupom=null;
   $('#btn-girar').textContent='GIRAR AGORA'; $('#roda').style.transform=''; estado.rotacao=0;
-  $('#resultado-roleta').innerHTML='<p style="margin:0">Gire pra revelar seu desconto 🎁</p>'; estado.modo='basico';
+  $('#resultado-roleta').innerHTML='<p style="margin:0">Gire pra revelar seu desconto 🎁</p>'; estado.modo='basico'; estado.dono=false;
   $('#selo-plano').textContent='Kit Básico'; $('#selo-plano').classList.remove('premium');
   $('#barra-demo').classList.add('oculto');
   $('#tela-app').classList.add('oculto');
@@ -899,6 +889,7 @@ $('#btn-voltar').addEventListener('click', ()=>{ mostrar('home'); renderAreas();
 $('#btn-voltar-admin').addEventListener('click', ()=>{ mostrar('home'); renderAreas(); });
 
 document.querySelectorAll('#barra-demo button').forEach(b => b.addEventListener('click', () => {
+  if(!estado.dono) return;
   document.querySelectorAll('#barra-demo button').forEach(x=>x.classList.remove('ativo'));
   b.classList.add('ativo');
   estado.modo = b.dataset.modo;
@@ -913,12 +904,13 @@ document.querySelectorAll('#barra-demo button').forEach(b => b.addEventListener(
       : '🛠️ Painel admin: adicione PDFs e videoaulas');
 }));
 
-/* DEMO só para o dono (compara o hash do e-mail) */
+/* Barra do dono: só aparece pro e-mail do dono (compara o hash) */
 async function mostrarDemo(){
   const email = estado.email;
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email));
   const hex = [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
-  $('#barra-demo').classList.toggle('oculto', hex !== 'edfcb017301a6e7b78104b2ad176fe5d0a73398ca028b2c06725050f778a87f6' || estado.email !== email);
+  estado.dono = hex === 'edfcb017301a6e7b78104b2ad176fe5d0a73398ca028b2c06725050f778a87f6' && estado.email === email;
+  $('#barra-demo').classList.toggle('oculto', !estado.dono);
 }
 
 /* ================= ÁREAS ================= */
@@ -966,7 +958,7 @@ function renderConteudos(termo){
             ? '<small>'+[c.idade&&('👧 '+esc(c.idade)), c.tempo&&('⏱️ '+esc(c.tempo))].filter(Boolean).join(' · ')+'</small>' : ''}
         </div>
       </a>`).join('') + '</div>'
-    : '<div class="vazio">Nada encontrado aqui 🔍<br>Tenta outro nome de brinquedo.</div>';
+    : '<div class="vazio">' + (t ? 'Nada encontrado aqui 🔍<br>Tenta outro nome de brinquedo.' : 'Ainda não tem conteúdo nesta área 🧩') + '</div>';
 }
 $('#lista-conteudos').addEventListener('click', e => {
   const card = e.target.closest('[data-video]');
@@ -1106,10 +1098,10 @@ $('#form-conteudo').addEventListener('submit', e => {
 });
 
 $('#btn-resetar').addEventListener('click', () => {
-  estado.conteudos = structuredClone(EXEMPLOS);
+  estado.conteudos = structuredClone(CONTEUDOS_BASE);
   estado.cupom = null;
   salvar(); renderAdmin();
-  toast('🔁 Exemplos restaurados');
+  toast('🔁 Catálogo oficial restaurado');
 });
 
 /* ================= INÍCIO ================= */
