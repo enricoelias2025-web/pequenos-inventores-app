@@ -290,6 +290,15 @@ img{display:block}
   </div>
 </div>
 
+<div id="modal-video" class="fundo-modal oculto">
+  <div class="modal">
+    <button class="fechar" id="fechar-video">✕</button>
+    <h2 id="video-titulo" style="padding:0 40px"></h2>
+    <iframe id="video-frame" allow="autoplay; fullscreen" allowfullscreen
+      style="width:100%;height:68vh;border:0;border-radius:16px;background:#000"></iframe>
+  </div>
+</div>
+
 <div id="modal-roleta" class="fundo-modal oculto">
   <div class="modal">
     <button class="fechar" data-fechar>✕</button>
@@ -306,8 +315,9 @@ img{display:block}
   </div>
 </div>
 
+
 <!-- barra de demonstração -->
-<nav id="barra-demo">
+<nav id="barra-demo" class="oculto">
   <span>DEMO:</span>
   <button data-modo="basico" class="ativo">👩 Mãe · Básico</button>
   <button data-modo="premium">⭐ Mãe · Premium</button>
@@ -323,7 +333,7 @@ const AREAS = [
   { id:'projetos', nome:'Brinquedos Ilustrados', emoji:'🧩', capa:'assets/covers/075-balanca-de-cabide-e-copinhos.jpg',
     desc:'Todo mês entram brinquedos novos aqui — passo a passo ilustrado, com idade, tempo e parte do adulto.',
     acesso:'basico', tag:'LIBERADO', tagClasse:'tag-liberado' },
-  { id:'videoaulas', nome:'20 Videoaulas', emoji:'🎬', capa:'assets/capa-videoaulas.jpg',
+  { id:'videoaulas', nome:'22 Videoaulas', emoji:'🎬', capa:'assets/capa-videoaulas.jpg',
     desc:'Monte junto com a gente, em vídeo, os brinquedos mais pedidos pelas crianças.',
     acesso:'premium', tag:'PREMIUM', tagClasse:'tag-premium' },
   { id:'bonus', nome:'Bônus pra Imprimir', emoji:'🖨️', capa:'assets/capa-bonus.jpg',
@@ -343,7 +353,7 @@ const AREAS = [
 const OFERTAS = {
   premium:{ titulo:'Desbloqueie o Kit Premium ⭐', checkout:'#checkout-premium',
     texto:'Você já tem os 50 projetos. Com o Premium, a diversão dobra — e você não precisa pensar em nada, é só seguir junto.',
-    beneficios:['20 videoaulas passo a passo','30 brinquedos pra imprimir e recortar','10 construções gigantes de papelão','20 jogos imprimíveis + Kit Oficina','Certificado, passaporte e desafios'],
+    beneficios:['22 videoaulas passo a passo','30 brinquedos pra imprimir e recortar','10 construções gigantes de papelão','20 jogos imprimíveis + Kit Oficina','Certificado, passaporte e desafios'],
     de:47, por:27 },
   extra:{ titulo:'Coleção Completa +100 🚀', checkout:'#checkout-colecao',
     texto:'Pra quem já montou tudo e quer mais: são mais de 100 projetos novos, com atualizações nas férias.',
@@ -749,8 +759,33 @@ const CATALOGO_PDFS = [
   "numero": 28
  }
 ];
-const EXEMPLOS = CATALOGO_PDFS.concat([
-  {area:'videoaulas',tipo:'video',titulo:'Videoaulas chegando em breve 🎬',link:'#'},
+const VIDEOS = [
+  '1sVGl-eskI4YRS1KBs9WQE7KiSDPrDIw6',
+  '1NC1_JgHm_79U6aIh8EEqLNAcM9G2BRuz',
+  '1EtL2PtophJ2rzDXmCqI6SOZGE9GbsBY7',
+  '1Jdvxyj-LF7sUwlGa1gYuPqdrep-zxPrF',
+  '1bhw4FnKqf3dN80jtm4dm-IBWFcUUzU3h',
+  '1yoZsEoPdnrVsPbFCHdsYdsDrx8wl5wNq',
+  '1eFw-HwbjqUJzJcNAilBJJ-94cDNGiJMu',
+  '189LIXIWXwj-BNHvAloHFgO0xayzy00-X',
+  '1FCQTudhiNuG3anfC7c9EL8IN-hv6Ylah',
+  '1-Guat92r7vNPs0dJ46J8qOEcaQcOYs8s',
+  '13io0eXuDWH-HdZjSkeSf9mwRcQw6_XfV',
+  '1XlNp2tJF8D_Pu6qXtOS8JXxG_3uigugw',
+  '1ceWEbaFpt1J7KLe8RCyGzipKcYxzShyx',
+  '1DuzpHTlpnyJxEI8xTJgaqldXKuGhKCz8',
+  '1lRX70GnAjzKSNj0hh2durdWFWq-y0S97',
+  '1B5euZzhx_XhMOn3bpxS3sukWTlPDfNSF',
+  '1_dmTkisq0RWqzF6TbhE3p3Mx_DBNFREK',
+  '1Nz5pDWaFjKaeDvKWyBoB8TbyGngLjvxx',
+  '1xMq3hONSoFFJVT0Gbdwesd2o11AYUZlW',
+  '1-xLT8yPx3Nh_ElpWlfZFwmv-XIhf1J-m',
+  '1-14NqbyL6Ldc4Ykxmvnzv3HpTkz2j1ao',
+  '17j3E5kriX7R9HhxVdQKjKAwxocagwnkQ',
+].map((id,i)=>({area:'videoaulas', tipo:'video', titulo:'Videoaula '+(i+1), video:id,
+  capa:'https://drive.google.com/thumbnail?id='+id+'&sz=w400',
+  link:'https://drive.google.com/file/d/'+id+'/preview'}));
+const EXEMPLOS = CATALOGO_PDFS.concat(VIDEOS, [
   {area:'bonus',tipo:'pdf',titulo:'Bônus pra imprimir chegando em breve 🖨️',link:'#'},
   {area:'gigantes',tipo:'pdf',titulo:'Forte de papelão gigante',idade:'6 a 12 anos',tempo:'2 horas',link:'#'},
   {area:'oficina',tipo:'pdf',titulo:'Certificado de Pequeno Inventor',idade:'todas',tempo:'—',link:'#'},
@@ -764,15 +799,20 @@ const CORES   = ['#1d6fe0','#ff7a29','#22b573','#7c4dff','#ff5d8f','#ffc531','#0
 const $ = s => document.querySelector(s);
 let estado = {
   email: localStorage.getItem('pi_email') || '',
-  modo: 'basico',           // basico | premium | admin
+  modo: localStorage.getItem('pi_plano') === 'premium' ? 'premium' : 'basico',
   cupom: JSON.parse(localStorage.getItem('pi_cupom') || 'null'),
-  conteudos: JSON.parse(localStorage.getItem('pi_conteudos_v2') || 'null') || structuredClone(EXEMPLOS),
+  conteudos: JSON.parse(localStorage.getItem('pi_conteudos_v3') || 'null') || structuredClone(EXEMPLOS),
   ofertaAtual: null,
   girando: false,
   rotacao: 0,
 };
+// Quem comprou o Premium entra por  .../?plano=premium
+if(new URLSearchParams(location.search).get('plano') === 'premium'){
+  estado.modo = 'premium';
+  localStorage.setItem('pi_plano','premium');
+}
 const salvar = () => {
-  localStorage.setItem('pi_conteudos_v2', JSON.stringify(estado.conteudos));
+  localStorage.setItem('pi_conteudos_v3', JSON.stringify(estado.conteudos));
   localStorage.setItem('pi_cupom', JSON.stringify(estado.cupom));
 };
 const reais = v => 'R$ ' + v.toFixed(2).replace('.', ',');
@@ -805,10 +845,14 @@ function entrar(){
   $('#email-logado').textContent = estado.email;
   const nome = estado.email.split('@')[0].split(/[._-]/)[0];
   $('#ola').textContent = 'Olá, ' + nome.charAt(0).toUpperCase() + nome.slice(1) + '! 👋';
-  mostrar('home'); renderAreas();
+  if(estado.modo==='premium'){ $('#selo-plano').textContent='⭐ Kit Premium'; $('#selo-plano').classList.add('premium'); }
+  mostrar('home'); renderAreas(); mostrarDemo();
 }
 $('#btn-sair').addEventListener('click', () => {
   localStorage.removeItem('pi_email'); estado.email='';
+  localStorage.removeItem('pi_plano'); estado.modo='basico';
+  $('#selo-plano').textContent='Kit Básico'; $('#selo-plano').classList.remove('premium');
+  $('#barra-demo').classList.add('oculto');
   $('#tela-app').classList.add('oculto');
   $('#tela-login').classList.remove('oculto');
 });
@@ -827,7 +871,6 @@ document.querySelectorAll('#barra-demo button').forEach(b => b.addEventListener(
   document.querySelectorAll('#barra-demo button').forEach(x=>x.classList.remove('ativo'));
   b.classList.add('ativo');
   estado.modo = b.dataset.modo;
-  if(!estado.email){ estado.email='demo@pequenosinventores.com.br'; localStorage.setItem('pi_email',estado.email); entrar(); }
   const selo = $('#selo-plano');
   if(estado.modo==='premium'){ selo.textContent='⭐ Kit Premium'; selo.classList.add('premium'); }
   else if(estado.modo==='admin'){ selo.textContent='🛠️ Admin'; selo.classList.add('premium'); }
@@ -838,6 +881,14 @@ document.querySelectorAll('#barra-demo button').forEach(b => b.addEventListener(
       : estado.modo==='premium' ? '⭐ Visão de quem comprou o Premium (R$27)'
       : '🛠️ Painel admin: adicione PDFs e videoaulas');
 }));
+
+/* DEMO só para o dono (compara o hash do e-mail) */
+async function mostrarDemo(){
+  const email = estado.email;
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email));
+  const hex = [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  $('#barra-demo').classList.toggle('oculto', hex !== 'edfcb017301a6e7b78104b2ad176fe5d0a73398ca028b2c06725050f778a87f6' || estado.email !== email);
+}
 
 /* ================= ÁREAS ================= */
 function renderAreas(){
@@ -875,7 +926,7 @@ function renderConteudos(termo){
     (!t || c.titulo.toLowerCase().includes(t)));
   $('#lista-conteudos').innerHTML = itens.length
     ? '<div class="grade-conteudos">' + itens.map(c => `
-      <a class="card-conteudo" href="${esc(c.link||'#')}" ${c.link&&c.link!=='#'?'target="_blank" rel="noopener"':''}>
+      <a class="card-conteudo" ${c.video?`data-video="${esc(c.video)}" data-titulo="${esc(c.titulo)}"`:''} href="${esc(c.link||'#')}" ${c.link&&c.link!=='#'?'target="_blank" rel="noopener"':''}>
         <div class="capa-c">${c.capa?`<img src="${esc(c.capa)}" alt="" loading="lazy">`:''}
           <span class="check">✓</span>
           <span class="selo-pdf">${c.tipo==='video'?'🎬 VÍDEO':'📄 PDF'}</span></div>
@@ -886,6 +937,17 @@ function renderConteudos(termo){
       </a>`).join('') + '</div>'
     : '<div class="vazio">Nada encontrado aqui 🔍<br>Tenta outro nome de brinquedo.</div>';
 }
+$('#lista-conteudos').addEventListener('click', e => {
+  const card = e.target.closest('[data-video]');
+  if(!card) return;
+  e.preventDefault();
+  $('#video-titulo').textContent = card.dataset.titulo;
+  $('#video-frame').src = 'https://drive.google.com/file/d/' + card.dataset.video + '/preview';
+  $('#modal-video').classList.remove('oculto');
+});
+function fecharVideo(){ $('#modal-video').classList.add('oculto'); $('#video-frame').src = 'about:blank'; }
+$('#fechar-video').addEventListener('click', fecharVideo);
+$('#modal-video').addEventListener('click', e => { if(e.target.id==='modal-video') fecharVideo(); });
 $('#busca-area').addEventListener('input', e => renderConteudos(e.target.value));
 
 /* ================= UPSELL ================= */
