@@ -601,19 +601,22 @@
      "title": "Roteiro dos 14 Dias",
      "kind": "extra",
      "extra": "ferias-roteiro",
-     "area": "ferias"
+     "area": "ferias",
+     "cover": "miniatura embutida no app (THUMBS_EXTRA)"
     },
     {
      "title": "Kit de Sobrevivência (materiais + Plano B)",
      "kind": "extra",
      "extra": "ferias-materiais",
-     "area": "ferias"
+     "area": "ferias",
+     "cover": "miniatura embutida no app (THUMBS_EXTRA)"
     },
     {
      "title": "Quadro de Progresso + Certificado",
      "kind": "extra",
      "extra": "ferias-quadro",
-     "area": "ferias"
+     "area": "ferias",
+     "cover": "miniatura embutida no app (THUMBS_EXTRA)"
     }
    ]
   },
@@ -624,7 +627,140 @@
    "access": "premium",
    "cover": "capa embutida no app (CAPAS.videoaulas)",
    "description": "Monte junto com a gente, em vídeo, os brinquedos mais pedidos.",
-   "contents": []
+   "contents": [
+    {
+     "title": "Videoaula 1",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1sVGl-eskI4YRS1KBs9WQE7KiSDPrDIw6"
+    },
+    {
+     "title": "Videoaula 2",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1NC1_JgHm_79U6aIh8EEqLNAcM9G2BRuz"
+    },
+    {
+     "title": "Videoaula 3",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1EtL2PtophJ2rzDXmCqI6SOZGE9GbsBY7"
+    },
+    {
+     "title": "Videoaula 4",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1Jdvxyj-LF7sUwlGa1gYuPqdrep-zxPrF"
+    },
+    {
+     "title": "Videoaula 5",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1bhw4FnKqf3dN80jtm4dm-IBWFcUUzU3h"
+    },
+    {
+     "title": "Videoaula 6",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1yoZsEoPdnrVsPbFCHdsYdsDrx8wl5wNq"
+    },
+    {
+     "title": "Videoaula 7",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1eFw-HwbjqUJzJcNAilBJJ-94cDNGiJMu"
+    },
+    {
+     "title": "Videoaula 8",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "189LIXIWXwj-BNHvAloHFgO0xayzy00-X"
+    },
+    {
+     "title": "Videoaula 9",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1FCQTudhiNuG3anfC7c9EL8IN-hv6Ylah"
+    },
+    {
+     "title": "Videoaula 10",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1-Guat92r7vNPs0dJ46J8qOEcaQcOYs8s"
+    },
+    {
+     "title": "Videoaula 11",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "13io0eXuDWH-HdZjSkeSf9mwRcQw6_XfV"
+    },
+    {
+     "title": "Videoaula 12",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1XlNp2tJF8D_Pu6qXtOS8JXxG_3uigugw"
+    },
+    {
+     "title": "Videoaula 13",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1ceWEbaFpt1J7KLe8RCyGzipKcYxzShyx"
+    },
+    {
+     "title": "Videoaula 14",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1DuzpHTlpnyJxEI8xTJgaqldXKuGhKCz8"
+    },
+    {
+     "title": "Videoaula 15",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1lRX70GnAjzKSNj0hh2durdWFWq-y0S97"
+    },
+    {
+     "title": "Videoaula 16",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1B5euZzhx_XhMOn3bpxS3sukWTlPDfNSF"
+    },
+    {
+     "title": "Videoaula 17",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1_dmTkisq0RWqzF6TbhE3p3Mx_DBNFREK"
+    },
+    {
+     "title": "Videoaula 18",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1Nz5pDWaFjKaeDvKWyBoB8TbyGngLjvxx"
+    },
+    {
+     "title": "Videoaula 19",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1xMq3hONSoFFJVT0Gbdwesd2o11AYUZlW"
+    },
+    {
+     "title": "Videoaula 20",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1-xLT8yPx3Nh_ElpWlfZFwmv-XIhf1J-m"
+    },
+    {
+     "title": "Videoaula 21",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "1-14NqbyL6Ldc4Ykxmvnzv3HpTkz2j1ao"
+    },
+    {
+     "title": "Videoaula 22",
+     "kind": "video",
+     "cover": "poster embutido no app (THUMBS_VIDEO)",
+     "drive_id": "17j3E5kriX7R9HhxVdQKjKAwxocagwnkQ"
+    }
+   ]
   },
   {
    "id": "bonus",
@@ -651,7 +787,28 @@
    "access": "premium",
    "cover": "capa embutida no app (CAPAS.oficina)",
    "description": "Bônus 3 do Premium: Kit Oficina dos Pequenos Inventores + extras (certificado, passaporte dos 50 brinquedos e 24 cartões de desafios pra imprimir, originais dentro do app).",
-   "contents": []
+   "contents": [
+    {
+     "title": "Certificado Pequeno Inventor",
+     "kind": "extra",
+     "cover": "miniatura embutida no app (THUMBS_EXTRA)"
+    },
+    {
+     "title": "Passaporte dos Pequenos Inventores",
+     "kind": "extra",
+     "cover": "miniatura embutida no app (THUMBS_EXTRA)"
+    },
+    {
+     "title": "Cartões de Desafios Criativos",
+     "kind": "extra",
+     "cover": "miniatura embutida no app (THUMBS_EXTRA)"
+    },
+    {
+     "title": "Kit Oficina em Casa",
+     "kind": "extra",
+     "cover": "miniatura embutida no app (THUMBS_EXTRA)"
+    }
+   ]
   }
  ]
 }
