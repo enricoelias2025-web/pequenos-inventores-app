@@ -9,7 +9,7 @@
 //   Chave secreta: a mesma da env CAKTO_WEBHOOK_SECRET na Vercel
 // Sem a env do segredo, recusa tudo (fail closed). Idempotente: o mesmo
 // aviso 2x não duplica (unique email+produto, upsert).
-const { json, lerBody, segredoConfere, pegar, produtosDoPedido,
+const { json, lerBody, segredoConfere, chavesDiagnostico, pegar, produtosDoPedido,
         gravarAcesso, normalizarEmail, emailValido } = require('./_auth-lib');
 
 module.exports = async (req, res) => {
@@ -17,7 +17,9 @@ module.exports = async (req, res) => {
 
   const body = await lerBody(req);
   if (!segredoConfere(req, body)) {
-    console.warn('cakto-webhook: chave secreta não confere');
+    // Sem segredo válido NÃO aceita. Loga só os nomes das chaves (nunca
+    // valores) pra diagnosticar onde a Cakto coloca a chave secreta.
+    console.warn('cakto-webhook: chave secreta não confere', JSON.stringify(chavesDiagnostico(req, body)));
     return json(res, 401, { ok: false, erro: 'Chave secreta inválida' });
   }
 

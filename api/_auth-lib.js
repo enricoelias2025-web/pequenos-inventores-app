@@ -65,20 +65,56 @@ function ipDe(req) {
   return (req.socket && req.socket.remoteAddress) || 'desconhecido';
 }
 
-function segredoConfere(req, body) {
-  const esperado = process.env.CAKTO_WEBHOOK_SECRET || '';
-  if (!esperado) return false; // sem segredo configurado, recusa tudo
+/* A Cakto manda a chave secreta no corpo JSON (headers vêm vazios) e o
+   nome exato do campo não é documentado — diagnóstico real de 26/12:
+   4 eventos, todos 401 com a busca antiga (poucos campos). Então coleta
+   candidatos de todos os lugares plausíveis: headers conhecidos e
+   qualquer campo do corpo, em qualquer nível razoável, cujo nome pareça
+   segredo. Só aceita igualdade exata com a env, em tempo constante. */
+const NOME_SEGREDO = /(secret|segredo|chave|token|api[-_]?key|signature|assinatura|password|senha)/i;
+
+function candidatosSegredo(req, body) {
   const h = req.headers || {};
   const candidatos = [
     h['x-cakto-secret'], h['x-webhook-secret'], h['x-secret'],
+    h['x-cakto-signature'], h['x-signature'], h['x-api-key'],
     String(h.authorization || '').replace(/^Bearer\s+/i, ''),
-    body && (body.secret || body.key || body.chave || body.chave_secreta),
-    body && body.data && (body.data.secret || body.data.key),
-  ].filter(Boolean).map(String);
-  return candidatos.some(c => {
-    const a = Buffer.from(c), b = Buffer.from(esperado);
-    return a.length === b.length && crypto.timingSafeEqual(a, b);
-  });
+  ];
+  const andar = (obj, profundidade) => {
+    if (!obj || typeof obj !== 'object' || profundidade > 4) return;
+    for (const [chave, valor] of Object.entries(obj)) {
+      if ((typeof valor === 'string' || typeof valor === 'number') && NOME_SEGREDO.test(chave)) {
+        candidatos.push(valor);
+      } else if (valor && typeof valor === 'object') {
+        andar(valor, profundidade + 1);
+      }
+    }
+  };
+  andar(body, 0);
+  return candidatos.filter(v => v !== undefined && v !== null && v !== '').map(String);
+}
+
+function segredoConfere(req, body) {
+  const esperado = process.env.CAKTO_WEBHOOK_SECRET || '';
+  if (!esperado) return false; // sem segredo configurado, recusa tudo
+  // Hash dos dois lados: timingSafeEqual sempre com o mesmo tamanho,
+  // sem vazar o comprimento do segredo esperado.
+  const hashEsperado = crypto.createHash('sha256').update(esperado).digest();
+  return candidatosSegredo(req, body).some(c =>
+    crypto.timingSafeEqual(crypto.createHash('sha256').update(c).digest(), hashEsperado)
+  );
+}
+
+/* Diagnóstico sem valores: só nomes de chaves, pra ler nos logs da
+   Vercel onde a Cakto está colocando (ou não) o segredo. */
+function chavesDiagnostico(req, body) {
+  const chaves = obj => (obj && typeof obj === 'object' && !Array.isArray(obj) ? Object.keys(obj) : []);
+  return {
+    headers: chaves(req && req.headers),
+    topo: chaves(body),
+    data: chaves(body && body.data),
+    candidatos: candidatosSegredo(req, body).length,
+  };
 }
 
 const pegar = (obj, caminhos) => {
@@ -103,10 +139,15 @@ function produtoKey(id, nome) {
   for (const [chave, valor] of Object.entries(mapa)) {
     if (String(id || '') === chave || nomeNorm.includes(semAcento(chave))) return valor;
   }
+  // Nomes reais na conta Cakto (disparo individual, um evento por produto):
+  // "Pequenos Inventores - 50 Brinquedos com Materiais Simples" (Básico),
+  // "Pequenos Inventores - Pacote Completo" (Premium/upgrade R$17),
+  // "Pequenos Inventores - Plano Férias Sem Tela" (bump),
+  // "Pequenos Inventores - Pacote +200 Atividades Extras".
   if (nomeNorm.includes('ferias sem tela') || nomeNorm.includes('plano ferias')) return 'ferias';
-  if (nomeNorm.includes('+200') || nomeNorm.includes('200 brinquedos')) return 'pacote200';
+  if (nomeNorm.includes('+200') || nomeNorm.includes('200 brinquedos') || nomeNorm.includes('200 atividades')) return 'pacote200';
   if (nomeNorm.includes('premium') || nomeNorm.includes('pacote completo')) return 'premium';
-  if (nomeNorm.includes('basico')) return 'basico';
+  if (nomeNorm.includes('basico') || nomeNorm.includes('50 brinquedos') || nomeNorm.includes('materiais simples')) return 'basico';
   return null;
 }
 
@@ -157,6 +198,6 @@ async function produtosDoEmail(email) {
 
 module.exports = {
   authEnforced, json, lerBody, emailValido, normalizarEmail, sb,
-  rateLimit, ipDe, segredoConfere, pegar, produtoKey, produtosDoPedido,
+  rateLimit, ipDe, segredoConfere, chavesDiagnostico, pegar, produtoKey, produtosDoPedido,
   gravarAcesso, produtosDoEmail,
 };
