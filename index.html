@@ -1676,6 +1676,15 @@ const CORES   = ['#1d6fe0','#ff7a29','#22b573','#7c4dff','#ff5d8f','#ffc531','#0
 
 /* ================= ESTADO ================= */
 const $ = s => document.querySelector(s);
+/* E-mails de demonstração/teste de versões antigas do app nunca entram
+   sozinhos: quem tiver um salvo volta pra tela de login pra digitar o
+   e-mail real da compra (os desbloqueios válidos são mantidos). */
+const emailDemo = e => {
+  const v = String(e || '').trim().toLowerCase();
+  return !v || v.startsWith('demo@') || v.endsWith('@pequenosinventores.com.br')
+    || v === 'basico@teste.com' || v === 'premium@teste.com';
+};
+if(emailDemo(localStorage.getItem('pi_email'))) localStorage.removeItem('pi_email');
 let estado = {
   email: localStorage.getItem('pi_email') || '',
   modo: localStorage.getItem('pi_plano') === 'premium' ? 'premium' : 'basico',
@@ -1686,16 +1695,22 @@ let estado = {
   girando: false,
   rotacao: 0,
 };
-// Quem comprou o Premium entra por  .../?plano=premium
-if(new URLSearchParams(location.search).get('plano') === 'premium'){
+/* Links de entrega da Cakto (aceita qualquer combinação e ordem, parâmetros
+   extras da Cakto, maiúsculas e também parâmetros depois do #):
+   Premium .../?plano=premium · bump .../?bump=ferias · +200 .../?pacote=200
+   Combinado: .../?plano=premium&bump=ferias destrava os dois de uma vez. */
+const paramsEntrega = new URLSearchParams(
+  (location.search || '').replace(/^\?/, '') +
+  ((location.hash || '').includes('=') ? '&' + location.hash.replace(/^#\??/, '') : ''));
+const paramEntrega = nome => String(paramsEntrega.get(nome) || '')
+  .trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+if(['premium','completo'].includes(paramEntrega('plano'))){
   estado.modo = 'premium';
   localStorage.setItem('pi_plano','premium');
 }
-// Quem comprou o Pacote +200 entra por  .../?pacote=200
-if(new URLSearchParams(location.search).get('pacote') === '200') localStorage.setItem('pi_pacote','200');
+if(paramEntrega('pacote') === '200') localStorage.setItem('pi_pacote','200');
 const temPacote = () => localStorage.getItem('pi_pacote') === '200';
-// Quem comprou o order bump entra por  .../?bump=ferias
-if(new URLSearchParams(location.search).get('bump') === 'ferias') localStorage.setItem('pi_bump','ferias');
+if(paramEntrega('bump') === 'ferias') localStorage.setItem('pi_bump','ferias');
 const temBump = () => localStorage.getItem('pi_bump') === 'ferias';
 // Migração: a antiga área 'Comece aqui' virou o 1º item destacado de Brinquedos Ilustrados
 estado.conteudos.forEach(c => { if(c.area==='comece'){ c.area='projetos'; c.destaque=true;
@@ -1738,8 +1753,8 @@ const temAcesso = area =>
 $('#form-login').addEventListener('submit', e => {
   e.preventDefault();
   const email = $('#email').value.trim().toLowerCase();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-    $('#erro-login').textContent = 'Hmm, esse e-mail não parece válido. Confere pra gente?';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || emailDemo(email)){
+    $('#erro-login').textContent = 'Digite o mesmo e-mail que você usou na compra pra entrar.';
     return;
   }
   estado.email = email;
@@ -2002,7 +2017,7 @@ function abrirUpsell(area){
     : area.acesso==='premium'
       ? 'Você já pagou R$ 10 no Básico — aqui é só a diferença pro Premium · pagamento único · Pix ou cartão'
       : area.acesso==='bump'
-        ? 'Pagamento único, sem mensalidade · Pix ou cartão · acesso liberado pelo link que chega no seu e-mail'
+        ? 'Pagamento único, sem mensalidade · Pix ou cartão. Já comprou? Abra o link de acesso do e-mail do Plano Férias que esta área destrava sozinha.'
         : 'Pagamento único, sem mensalidade · Pix ou cartão';
   $('#upsell-capivara').classList.toggle('oculto', area.acesso!=='premium');
   $('#upsell-capa').classList.toggle('oculto', area.acesso==='premium');
