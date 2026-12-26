@@ -590,6 +590,34 @@
    ]
   },
   {
+   "id": "ferias",
+   "title": "Plano Férias Sem Tela",
+   "emoji": "☀️",
+   "access": "bump",
+   "cover": "capa embutida no app (CAPAS.ferias)",
+   "description": "Order bump R$12,90: 14 dias prontos, um brinquedo do kit por dia, lista única de materiais, quadro de progresso, Plano B e certificado mini. Desbloqueio pelo link de entrega ?bump=ferias.",
+   "contents": [
+    {
+     "title": "Roteiro dos 14 Dias",
+     "kind": "extra",
+     "extra": "ferias-roteiro",
+     "area": "ferias"
+    },
+    {
+     "title": "Kit de Sobrevivência (materiais + Plano B)",
+     "kind": "extra",
+     "extra": "ferias-materiais",
+     "area": "ferias"
+    },
+    {
+     "title": "Quadro de Progresso + Certificado",
+     "kind": "extra",
+     "extra": "ferias-quadro",
+     "area": "ferias"
+    }
+   ]
+  },
+  {
    "id": "videoaulas",
    "title": "22 Videoaulas",
    "emoji": "🎬",
