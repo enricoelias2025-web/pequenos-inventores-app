@@ -646,10 +646,9 @@ const AREAS = [
     acesso:'extra', tag:'ESPECIAL', tagClasse:'tag-extra' },
 ];
 
-/* Order bump Plano Férias Sem Tela: TROCAR pelo link de checkout da Cakto
-   quando o produto for criado (ex.: 'https://pay.cakto.com.br/xxxxxx').
-   Enquanto comecar com '#checkout', o botao de compra fica escondido. */
-const CHECKOUT_BUMP_FERIAS = '#checkout-bump-ferias';
+/* Order bump Plano Férias Sem Tela: checkout real da Cakto (R$ 12,90).
+   Se voltar a comecar com '#checkout', o botao de compra fica escondido. */
+const CHECKOUT_BUMP_FERIAS = 'https://pay.cakto.com.br/3bd8z8d_1550578';
 const OFERTAS = {
   bump:{ titulo:'Plano Férias Sem Tela ☀️', checkout:CHECKOUT_BUMP_FERIAS,
     texto:'As férias chegaram e você não precisa pensar no que fazer amanhã: são 14 dias prontos, um brinquedo do kit por dia, na ordem certa — com tempo, nível de bagunça e o que você faz em cada dia.',
