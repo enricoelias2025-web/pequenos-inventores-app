@@ -1749,14 +1749,54 @@ const temAcesso = area =>
   (area.acesso === 'extra' && (estado.modo === 'admin' || temPacote())) ||
   (area.acesso === 'bump' && (estado.modo === 'admin' || temBump()));
 
-/* ================= LOGIN ================= */
-$('#form-login').addEventListener('submit', e => {
+/* ================= LOGIN =================
+   Autenticação de produção atrás de flag (env AUTH_ENFORCED na Vercel,
+   desligada por padrão): desligada, o login é o de sempre e o link de
+   entrega destrava. Ligada, o servidor confere a compra na tabela de
+   acessos (alimentada pelo webhook da Cakto) e só entra quem comprou,
+   já com Premium/bump/+200 destravados. Se o servidor não responder,
+   quem veio pelo link do e-mail de compra entra do mesmo jeito. */
+let authConfig = null;
+const buscarAuthConfig = () => authConfig ??= fetch('/api/login-check')
+  .then(r => r.json()).catch(() => ({ enforced: false }));
+const veioDoLinkDeEntrega = () =>
+  ['premium','completo'].includes(paramEntrega('plano')) ||
+  paramEntrega('bump') === 'ferias' || paramEntrega('pacote') === '200';
+function aplicarProdutos(produtos){
+  if(!Array.isArray(produtos)) return;
+  if(produtos.includes('premium')){ estado.modo = 'premium'; localStorage.setItem('pi_plano','premium'); }
+  if(produtos.includes('ferias')) localStorage.setItem('pi_bump','ferias');
+  if(produtos.includes('pacote200')) localStorage.setItem('pi_pacote','200');
+}
+async function conferirAcesso(email){
+  const cfg = await buscarAuthConfig();
+  if(!cfg || !cfg.enforced) return { ok: true, enforced: false };
+  try{
+    const r = await fetch('/api/login-check', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+    });
+    const d = await r.json().catch(() => null);
+    if(d && d.ok){ aplicarProdutos(d.produtos); return { ok: true, enforced: true }; }
+    if(d && d.motivo === 'sem_acesso') return { ok: false, motivo: 'sem_acesso', erro: d.erro };
+    throw new Error('indisponivel');
+  }catch{
+    if(veioDoLinkDeEntrega()) return { ok: true, enforced: true, fallback: true };
+    return { ok: false, motivo: 'indisponivel', erro: 'Estamos com uma instabilidade pra confirmar seu acesso. Tente de novo em instantes — ou entre pelo link de acesso que chegou no seu e-mail de compra.' };
+  }
+}
+$('#form-login').addEventListener('submit', async e => {
   e.preventDefault();
   const email = $('#email').value.trim().toLowerCase();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || emailDemo(email)){
     $('#erro-login').textContent = 'Digite o mesmo e-mail que você usou na compra pra entrar.';
     return;
   }
+  const btn = $('#form-login button[type="submit"], #form-login button');
+  if(btn) btn.disabled = true;
+  const acesso = await conferirAcesso(email);
+  if(btn) btn.disabled = false;
+  if(!acesso.ok){ $('#erro-login').textContent = acesso.erro; return; }
   estado.email = email;
   localStorage.setItem('pi_email', email);
   entrar();
@@ -2144,7 +2184,19 @@ $('#btn-resetar').addEventListener('click', () => {
 });
 
 /* ================= INÍCIO ================= */
-if(estado.email) entrar();
+if(estado.email){
+  entrar();
+  // Flag ligada: revalida o e-mail salvo e sincroniza os desbloqueios
+  // (ex.: comprou o bump depois; ou reembolsou). Sem compra ativa, volta
+  // pro login. Servidor fora do ar não expulsa quem já estava dentro.
+  conferirAcesso(estado.email).then(acesso => {
+    if(acesso.ok || acesso.motivo === 'indisponivel'){ if(acesso.enforced) renderAreas(); return; }
+    localStorage.removeItem('pi_email'); estado.email = '';
+    $('#tela-app').classList.add('oculto');
+    $('#tela-login').classList.remove('oculto');
+    $('#erro-login').textContent = acesso.erro;
+  });
+}
 </script>
 </body>
 </html>
