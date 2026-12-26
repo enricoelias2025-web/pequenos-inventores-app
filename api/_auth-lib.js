@@ -144,20 +144,29 @@ function produtoKey(id, nome) {
   // "Pequenos Inventores - Pacote Completo" (Premium/upgrade R$17),
   // "Pequenos Inventores - Plano Férias Sem Tela" (bump),
   // "Pequenos Inventores - Pacote +200 Atividades Extras".
-  if (nomeNorm.includes('ferias sem tela') || nomeNorm.includes('plano ferias')) return 'ferias';
-  if (nomeNorm.includes('+200') || nomeNorm.includes('200 brinquedos') || nomeNorm.includes('200 atividades')) return 'pacote200';
-  if (nomeNorm.includes('premium') || nomeNorm.includes('pacote completo')) return 'premium';
+  // A oferta principal do Premium já veio como "50 Brinquedos + 4 Bônus
+  // Exclusivos" (nome da oferta, não do produto) e não casou no mapa
+  // antigo — 200 sem gravar premium (diagnóstico real 26/12). Por isso
+  // palavras-chave amplas e Premium ANTES de Básico: "50 Brinquedos +
+  // 4 Bônus" é Premium, nunca Básico.
+  if (nomeNorm.includes('ferias')) return 'ferias';
+  if (nomeNorm.includes('200')) return 'pacote200';
+  if (nomeNorm.includes('completo') || nomeNorm.includes('premium') ||
+      nomeNorm.includes('bonus exclusivos') || nomeNorm.includes('4 bonus') ||
+      nomeNorm.includes('3 bonus')) return 'premium';
   if (nomeNorm.includes('basico') || nomeNorm.includes('50 brinquedos') || nomeNorm.includes('materiais simples')) return 'basico';
   return null;
 }
 
 /* Todos os produtos do pedido: principal + order bumps/itens, pra compra
    Premium+bump liberar os dois de uma vez, sem e-mail separado do bump. */
-function produtosDoPedido(body) {
+function coletarProdutos(body) {
   const achados = new Map();
+  const naoMapeados = [];
   const considerar = (id, nome) => {
     const key = produtoKey(id, nome);
     if (key) achados.set(key, true);
+    else if (nome) naoMapeados.push(String(nome).slice(0, 200));
   };
   considerar(
     pegar(body, ['data.product.id', 'product.id', 'data.product_id', 'product_id', 'data.offer.product_id']),
@@ -178,7 +187,11 @@ function produtosDoPedido(body) {
       );
     }
   }
-  return [...achados.keys()];
+  return { produtos: [...achados.keys()], naoMapeados };
+}
+
+function produtosDoPedido(body) {
+  return coletarProdutos(body).produtos;
 }
 
 async function gravarAcesso(email, produto, status, fonte) {
@@ -198,6 +211,6 @@ async function produtosDoEmail(email) {
 
 module.exports = {
   authEnforced, json, lerBody, emailValido, normalizarEmail, sb,
-  rateLimit, ipDe, segredoConfere, chavesDiagnostico, pegar, produtoKey, produtosDoPedido,
+  rateLimit, ipDe, segredoConfere, chavesDiagnostico, pegar, produtoKey, produtosDoPedido, coletarProdutos,
   gravarAcesso, produtosDoEmail,
 };

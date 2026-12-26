@@ -9,7 +9,7 @@
 //   Chave secreta: a mesma da env CAKTO_WEBHOOK_SECRET na Vercel
 // Sem a env do segredo, recusa tudo (fail closed). Idempotente: o mesmo
 // aviso 2x não duplica (unique email+produto, upsert).
-const { json, lerBody, segredoConfere, chavesDiagnostico, pegar, produtosDoPedido,
+const { json, lerBody, segredoConfere, chavesDiagnostico, pegar, coletarProdutos,
         gravarAcesso, normalizarEmail, emailValido } = require('./_auth-lib');
 
 module.exports = async (req, res) => {
@@ -41,17 +41,22 @@ module.exports = async (req, res) => {
       console.warn('cakto-webhook: evento sem e-mail válido', evento);
       return json(res, 200, { ok: true, ignorado: 'sem e-mail do comprador' });
     }
-    const produtos = produtosDoPedido(body);
+    const { produtos, naoMapeados } = coletarProdutos(body);
+    if (naoMapeados.length) {
+      // Só o nome da oferta/produto (sem e-mail/segredo): é o que falta
+      // pra corrigir o mapa quando a Cakto manda nome novo de oferta.
+      console.warn('cakto-webhook: produto não mapeado:', JSON.stringify(naoMapeados));
+    }
     if (!produtos.length) {
-      console.warn('cakto-webhook: nenhum produto mapeado no pedido');
-      return json(res, 200, { ok: true, ignorado: 'produto não mapeado — confira CAKTO_PRODUCT_MAP' });
+      return json(res, 200, { ok: true, ignorado: 'produto não mapeado', naoMapeados });
     }
 
     const status = aprovou ? 'active' : 'inactive';
     for (const produto of produtos) {
       await gravarAcesso(email, produto, status, 'cakto:' + evento);
     }
-    return json(res, 200, { ok: true, email, produtos, status });
+    return json(res, 200, { ok: true, email, produtos, status,
+      ...(naoMapeados.length ? { ignorado: 'produto não mapeado', naoMapeados } : {}) });
   } catch (e) {
     console.error('cakto-webhook:', e.message);
     // 500 faz a Cakto tentar de novo — bom se foi falha temporária.
