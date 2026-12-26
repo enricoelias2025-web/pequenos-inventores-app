@@ -61,6 +61,15 @@ img{display:block}
 .rodape-app{text-align:center;color:var(--muted);font-weight:700;font-size:13px;padding:26px 18px 90px;line-height:1.6}
 .rodape-app a,.login-nota a{color:var(--azul-esc)}
 .login-nota{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:16px;line-height:1.5}
+.como-entrar{text-align:left;background:#fff8ec;border:2px dashed var(--amarelo);border-radius:16px;padding:14px 16px 10px;margin:0 0 18px}
+.como-entrar h2{font-size:16px;color:var(--azul-esc);margin-bottom:8px}
+.como-entrar ol{list-style:none}
+.como-entrar li{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:700;color:var(--texto);line-height:1.35;margin-bottom:8px}
+.como-entrar .num{flex:none;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.como-entrar li:nth-child(1) .num{background:var(--azul)}
+.como-entrar li:nth-child(2) .num{background:var(--laranja)}
+.como-entrar li:nth-child(3) .num{background:var(--verde)}
+.dica-login{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.5;background:#eef4ff;border-radius:12px;padding:10px 12px;margin-top:12px}
 .erro{color:var(--vermelho);font-weight:800;font-size:13.5px;margin-top:10px;min-height:18px}
 
 /* ---------- app ---------- */
@@ -358,6 +367,14 @@ img{display:block}
     <img class="logo logo-app" src="assets/logo.jpg" alt="Pequenos Inventores — Criar, montar e brincar!">
     <h1>Área de Membros</h1>
     <p>Digite o e-mail que você usou na compra para acessar seus brinquedos 🧩</p>
+    <div class="como-entrar">
+      <h2>Como entrar</h2>
+      <ol>
+        <li><span class="num">1</span><span>Digite o <b>mesmo e-mail</b> que você usou na compra</span></li>
+        <li><span class="num">2</span><span>Toque em <b>Entrar</b> — não precisa de senha</span></li>
+        <li><span class="num">3</span><span>Pronto! Seu material já estará liberado 🎉</span></li>
+      </ol>
+    </div>
     <form id="form-login">
       <div class="campo">
         <label for="email">Seu e-mail</label>
@@ -366,6 +383,7 @@ img{display:block}
       <button class="btn btn-azul" type="submit">Entrar e brincar →</button>
       <div class="erro" id="erro-login"></div>
     </form>
+    <p class="dica-login">💡 Dica: salve esta página na tela inicial do celular pra acessar como aplicativo.</p>
     <p class="login-nota">🔒 Acesso liberado automaticamente após a confirmação do pagamento.<br>Não achou seu acesso? Confira a caixa de spam ou fale com o suporte: <a href="mailto:liviagourmet40@gmail.com">liviagourmet40@gmail.com</a></p>
     <button class="link-dono" id="btn-acesso-dono" type="button">Acesso do dono</button>
   </div>
