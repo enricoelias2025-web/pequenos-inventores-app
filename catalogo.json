@@ -778,7 +778,26 @@
    "access": "premium",
    "cover": "capa embutida no app (CAPAS.gigantes)",
    "description": "Bônus 2 do Premium: projetos grandes de papelão pra transformar a sala numa oficina de verdade.",
-   "contents": []
+   "contents": [
+    {
+     "title": "Carro Transformável de Papelão",
+     "kind": "video",
+     "cover": "poster embutido no app (GIGANTES)",
+     "drive_id": "18WcGQJjP92h_L2birnOnapH19ICmN5Zk"
+    },
+    {
+     "title": "Cavalinho de Balanço",
+     "kind": "video",
+     "cover": "poster embutido no app (GIGANTES)",
+     "drive_id": "1kNo_PpkT4VI28qZUxHJcVhnbV50EQXq_"
+    },
+    {
+     "title": "Trave de Gol de Cano PVC",
+     "kind": "video",
+     "cover": "poster embutido no app (GIGANTES)",
+     "drive_id": "1xRtpSDXjra6LD1AsZTzfSGXT_hEpxtAf"
+    }
+   ]
   },
   {
    "id": "oficina",
