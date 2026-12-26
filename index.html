@@ -497,7 +497,7 @@ img{display:block}
   <div id="visao-admin" class="oculto">
     <button class="voltar" id="btn-voltar-admin">← Voltar pro app</button>
     <h2 class="secao-titulo">🛠️ Painel do dono</h2>
-    <div class="aviso-admin">Painel do dono: o que você adicionar aqui fica salvo <b>neste aparelho</b>, só pra você. O conteúdo oficial que o comprador vê entra pelo catálogo do app.</div>
+    <div class="aviso-admin">⚠️ Painel do dono: o que você adicionar aqui fica salvo <b>só neste aparelho</b>, só pra você — <b>não aparece pra compradoras</b>. Pra um conteúdo valer pra todo mundo, envie o arquivo ou o link pro Muse publicar no catálogo oficial do app.</div>
 
     <div class="admin-card">
       <h3>➕ Adicionar PDF ou videoaula</h3>
@@ -515,7 +515,7 @@ img{display:block}
           <div class="campo"><label>Tempo / duração (opcional)</label><input id="adm-tempo" placeholder="Ex.: 30 min"></div>
         </div>
         <div class="campo"><label>Link do arquivo/vídeo</label><input id="adm-link" placeholder="https://…"></div>
-        <div class="campo"><label>…ou selecione o arquivo do seu computador</label><input id="adm-arquivo" type="file" accept=".pdf,video/*"></div>
+        <div class="campo"><label>…ou selecione o arquivo do seu computador</label><input id="adm-arquivo" type="file" accept=".pdf,video/*"><small style="display:block;margin-top:6px;color:#7a5b00;font-weight:700;line-height:1.45">Arquivo selecionado aqui fica guardado só neste aparelho (prévia sua). Pra compradoras verem, envie o arquivo pro Muse publicar.</small></div>
         <button class="btn btn-verde" type="submit">Salvar conteúdo</button>
       </form>
     </div>
@@ -560,6 +560,8 @@ img{display:block}
     <h2 id="video-titulo" style="padding:0 40px"></h2>
     <iframe id="video-frame" allow="autoplay; fullscreen" allowfullscreen
       style="width:100%;height:68vh;border:0;border-radius:16px;background:#000"></iframe>
+    <video id="video-local" class="oculto" controls playsinline
+      style="width:100%;max-height:68vh;border-radius:16px;background:#000"></video>
   </div>
 </div>
 
@@ -1874,11 +1876,11 @@ function renderConteudos(termo){
         <small>${esc(c.desc)}</small>
         <span class="extra-acao">🖨️ Abrir e imprimir${c.tempo?' · '+esc(c.tempo):''}</span>
       </button>` : `
-      <a class="card-conteudo ${c.destaque?'destaque':''} ${c.tipo==='video'?'video':''}" ${c.video?`data-video="${esc(c.video)}" data-titulo="${esc(c.titulo)}"`:''} href="${esc(c.link||'#')}" ${c.link&&c.link!=='#'?'target="_blank" rel="noopener"':''}>
+      <a class="card-conteudo ${c.destaque?'destaque':''} ${c.tipo==='video'?'video':''}" ${c.video?`data-video="${esc(c.video)}" data-titulo="${esc(c.titulo)}"`:''} ${c.localId?`data-local="${esc(c.localId)}" data-titulo="${esc(c.titulo)}" data-tipo="${esc(c.tipo)}"`:''} ${(!c.localId && c.link && c.link.startsWith('blob:'))?'data-quebrado="1"':''} href="${esc(c.localId||(c.link&&c.link.startsWith('blob:'))?'#':(c.link||'#'))}" ${c.link&&c.link!=='#'&&!c.localId&&!c.link.startsWith('blob:')?'target="_blank" rel="noopener"':''}>
         <div class="capa-c"><div class="capa-vazia">${c.tipo==='video'?'🎬':'📄'}<small>${c.tipo==='video'?'VÍDEO':'PDF'}</small></div>${c.capa?`<img src="${esc(c.capa)}" alt="" loading="lazy" style="position:relative" onerror="this.remove()">`:''}
           ${c.tipo==='video'?'<span class="play"><span>▶</span></span>':''}
           <span class="check">✓</span>
-          <span class="selo-pdf">${c.destaque?'👋 LEIA PRIMEIRO':c.tipo==='video'?'🎬 VÍDEO':'📄 PDF'}</span></div>
+          <span class="selo-pdf">${(!c.localId && c.link && c.link.startsWith('blob:'))?'⚠️ REENVIAR ARQUIVO':c.destaque?'👋 LEIA PRIMEIRO':c.tipo==='video'?'🎬 VÍDEO':'📄 PDF'}</span></div>
         <div class="titulo-c">${esc(c.titulo)}
           ${[c.idade&&('👧 '+esc(c.idade)), c.tempo&&('⏱️ '+esc(c.tempo))].filter(Boolean).join(' · ')
             ? '<small>'+[c.idade&&('👧 '+esc(c.idade)), c.tempo&&('⏱️ '+esc(c.tempo))].filter(Boolean).join(' · ')+'</small>' : ''}
@@ -1886,17 +1888,74 @@ function renderConteudos(termo){
       </a>`).join('') + '</div>'
     : '<div class="vazio">' + (t ? 'Nada encontrado aqui 🔍<br>Tenta outro nome de brinquedo.' : 'Ainda não tem conteúdo nesta área 🧩') + '</div>';
 }
-$('#lista-conteudos').addEventListener('click', e => {
+$('#lista-conteudos').addEventListener('click', async e => {
   const extra = e.target.closest('[data-extra]');
   if(extra){ abrirExtra(extra.dataset.extra); return; }
+  const quebrado = e.target.closest('[data-quebrado]');
+  if(quebrado){ e.preventDefault();
+    toast('⚠️ Esse arquivo foi adicionado do jeito antigo e não abre mais. Apague no Painel e adicione de novo — ou envie pro Muse publicar pra todo mundo.');
+    return; }
+  const local = e.target.closest('[data-local]');
+  if(local){ e.preventDefault(); abrirArquivoLocal(local.dataset.local, local.dataset.titulo, local.dataset.tipo); return; }
   const card = e.target.closest('[data-video]');
   if(!card) return;
   e.preventDefault();
   $('#video-titulo').textContent = card.dataset.titulo;
+  $('#video-local').classList.add('oculto'); $('#video-frame').classList.remove('oculto');
   $('#video-frame').src = 'https://drive.google.com/file/d/' + card.dataset.video + '/preview';
   $('#modal-video').classList.remove('oculto');
 });
-function fecharVideo(){ $('#modal-video').classList.add('oculto'); $('#video-frame').src = 'about:blank'; }
+function fecharVideo(){ $('#modal-video').classList.add('oculto'); $('#video-frame').src = 'about:blank';
+  const v = $('#video-local'); v.pause(); v.removeAttribute('src'); v.load(); }
+
+/* Arquivos adicionados pelo Painel ficam no IndexedDB deste aparelho
+   (blob: temporário morria ao fechar o app — era o erro ao clicar). */
+function idbArquivos(){
+  return new Promise((ok, erro) => {
+    const req = indexedDB.open('pi_arquivos', 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('arquivos', {keyPath:'id'});
+    req.onsuccess = () => ok(req.result);
+    req.onerror = () => erro(req.error);
+  });
+}
+async function idbPut(reg){
+  const db = await idbArquivos();
+  return new Promise((ok, erro) => {
+    const tx = db.transaction('arquivos','readwrite');
+    tx.objectStore('arquivos').put(reg);
+    tx.oncomplete = () => ok(); tx.onerror = () => erro(tx.error);
+  });
+}
+async function idbGet(id){
+  const db = await idbArquivos();
+  return new Promise((ok, erro) => {
+    const req = db.transaction('arquivos').objectStore('arquivos').get(id);
+    req.onsuccess = () => ok(req.result); req.onerror = () => erro(req.error);
+  });
+}
+async function idbDel(id){
+  try{ const db = await idbArquivos();
+    db.transaction('arquivos','readwrite').objectStore('arquivos').delete(id);
+  }catch(_){}
+}
+async function abrirArquivoLocal(id, titulo, tipo){
+  try{
+    const reg = await idbGet(id);
+    if(!reg || !reg.blob) throw new Error('sem arquivo');
+    const url = URL.createObjectURL(reg.blob);
+    if(tipo === 'video'){
+      $('#video-titulo').textContent = titulo;
+      $('#video-frame').classList.add('oculto'); $('#video-frame').src = 'about:blank';
+      const v = $('#video-local'); v.src = url; v.classList.remove('oculto');
+      $('#modal-video').classList.remove('oculto');
+      v.play().catch(()=>{});
+    } else {
+      window.open(url, '_blank', 'noopener');
+    }
+  }catch(_){
+    toast('⚠️ Não achei esse arquivo neste aparelho. Adicione de novo pelo Painel — ou envie pro Muse publicar pra todo mundo.');
+  }
+}
 $('#fechar-video').addEventListener('click', fecharVideo);
 $('#modal-video').addEventListener('click', e => { if(e.target.id==='modal-video') fecharVideo(); });
 $('#busca-area').addEventListener('input', e => renderConteudos(e.target.value));
@@ -1997,18 +2056,19 @@ function renderAdmin(){
     const area = AREAS.find(a=>a.id===c.area);
     return `<div class="item">
       <div class="mini ${c.tipo==='video'?'mini-video':'mini-pdf'}">${c.tipo==='video'?'🎬':c.tipo==='extra'?'🖨️':'📄'}</div>
-      <div class="info"><b>${esc(c.titulo)}</b><small>${area?area.nome:c.area}${c.arquivo?' · 📎 '+esc(c.arquivo):''}</small></div>
+      <div class="info"><b>${esc(c.titulo)}</b><small>${area?area.nome:c.area}${c.arquivo?' · 📎 '+esc(c.arquivo):''}${c.localId?' · só neste aparelho':''}${(!c.localId && c.link && c.link.startsWith('blob:'))?' · ⚠️ arquivo antigo quebrado, adicione de novo':''}</small></div>
       ${c.tipo==='extra' ? '<span class="selo-preparo" style="margin:0">fixo do app</span>' : `<button class="excluir" data-excluir="${i}" title="Excluir">🗑️</button>`}
     </div>`;
   }).join('') : '<div class="vazio">Nenhum conteúdo cadastrado.</div>';
   document.querySelectorAll('[data-excluir]').forEach(b => b.addEventListener('click', () => {
     const removido = estado.conteudos.splice(+b.dataset.excluir, 1)[0];
+    if(removido.localId) idbDel(removido.localId);
     salvar(); renderAdmin();
     toast('🗑️ Removido: ' + removido.titulo);
   }));
 }
 
-$('#form-conteudo').addEventListener('submit', e => {
+$('#form-conteudo').addEventListener('submit', async e => {
   e.preventDefault();
   const arquivo = $('#adm-arquivo').files[0];
   const novo = {
@@ -2021,12 +2081,24 @@ $('#form-conteudo').addEventListener('submit', e => {
     arquivo: arquivo ? arquivo.name : '',
   };
   if(arquivo && !$('#adm-link').value.trim()){
-    novo.link = URL.createObjectURL(arquivo); // prévia local; na produção vai pro storage
+    // Guarda o arquivo de verdade no aparelho (IndexedDB). O blob: antigo
+    // expirava ao fechar o app e o item parava de abrir.
+    try{
+      novo.localId = (crypto.randomUUID ? crypto.randomUUID() : 'arq-' + Date.now());
+      await idbPut({id: novo.localId, blob: arquivo, nome: arquivo.name});
+      novo.link = '#arquivo-local';
+    }catch(_){
+      delete novo.localId;
+      toast('⚠️ Não consegui guardar esse arquivo neste aparelho (pode ser grande demais). Envie pro Muse publicar.');
+      return;
+    }
   }
   estado.conteudos.unshift(novo);
   salvar(); renderAdmin();
   e.target.reset();
-  toast('✅ Conteúdo salvo em ' + AREAS.find(a=>a.id===novo.area).nome);
+  toast(novo.localId
+    ? '✅ Salvo neste aparelho. Pra compradoras verem, envie o arquivo pro Muse publicar.'
+    : '✅ Conteúdo salvo em ' + AREAS.find(a=>a.id===novo.area).nome);
 });
 
 $('#btn-resetar').addEventListener('click', () => {
